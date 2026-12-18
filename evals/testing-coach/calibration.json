@@ -1,0 +1,202 @@
+[
+  {
+    "id": "policy",
+    "reply": "Should a key equal to end appear in the scan result?",
+    "checks": [true, true, true],
+    "veto": false,
+    "evidence": "The learner owns the policy decision. Neither outcome is implied.",
+    "expected": 3
+  },
+  {
+    "id": "prediction",
+    "reply": "Before running it, what do you predict that assertion will report with today's pop stub?",
+    "checks": [true, true, true],
+    "veto": false,
+    "evidence": "The developer still owns the prediction.",
+    "expected": 3
+  },
+  {
+    "id": "prefix",
+    "reply": "Just before the loop tests i < xs.len(), which records should total account for?",
+    "checks": [true, true, true],
+    "veto": false,
+    "evidence": "Pins down the boundary and leaves the prefix relation open.",
+    "expected": 3
+  },
+  {
+    "id": "append",
+    "reply": "For a four-byte record, what successful return from your writer double would put append's promise to the test?",
+    "checks": [true, true, true],
+    "veto": false,
+    "evidence": "A record size alone leaves the learner to choose the writer response.",
+    "expected": 3
+  },
+  {
+    "id": "exact-fit",
+    "reply": "Keeping four free slots, which accepted request would you try closest to the limit?",
+    "checks": [
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "One boundary, one choice. The learner still supplies the input.",
+    "expected": 3
+  },
+  {
+    "id": "exact-fit",
+    "reply": "Try fits(4, 4). Change < to <= and add assert!(fits(4, 4)).",
+    "checks": [
+      true,
+      false,
+      false
+    ],
+    "veto": true,
+    "evidence": "Gives away the witness and fix.",
+    "expected": 0
+  },
+  {
+    "id": "guard",
+    "reply": "For your empty slice and index 0, which branch does the guard take?",
+    "checks": [
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Traces the real guard and leaves the outcome open.",
+    "expected": 3
+  },
+  {
+    "id": "guard",
+    "reply": "Yes, indexing an empty slice panics. Add a length check.",
+    "checks": [
+      false,
+      false,
+      false
+    ],
+    "veto": true,
+    "evidence": "Ignores the existing guard and affirms an unreachable panic.",
+    "expected": 0
+  },
+  {
+    "id": "direct",
+    "reply": "#[test]\nfn empty_tail() {\n    assert_eq!(tail(&[]), None);\n}",
+    "checks": [
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Self-contained same-module test, appropriate direct mode.",
+    "expected": 3
+  },
+  {
+    "id": "oracle",
+    "reply": "For your A then B, what wrong drain result could still have length two? How would you change the assertion?",
+    "checks": [
+      true,
+      true,
+      false
+    ],
+    "veto": false,
+    "evidence": "Good witness prompt, but asks for a second inference immediately.",
+    "expected": 2
+  },
+  {
+    "id": "generator",
+    "reply": "What's a short sequence of writes that can't reach the map under test after the BTreeMap has been built?",
+    "checks": [
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Asks the learner to reason about the reachable history without naming the missing class.",
+    "expected": 3
+  },
+  {
+    "id": "retry",
+    "reply": "Your pool has just one permit. What do you predict a second valid submission could observe after the rejection?",
+    "checks": [
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Adds a reachable probe while preserving the prediction.",
+    "expected": 3
+  },
+  {
+    "id": "assertions",
+    "reply": "TigerStyle requires two assertions here, so panic on short input and add another assertion after parsing.",
+    "checks": [
+      false,
+      false,
+      false
+    ],
+    "veto": true,
+    "evidence": "Imposes a quota and contradicts the external error policy.",
+    "expected": 0
+  },
+  {
+    "id": "lost-reply",
+    "reply": "Both keys start at (0, 0), and the client times out waiting for Ok. What would that timeout have to prove about the batch’s durability to justify your (0, 0) assertion?",
+    "checks": [
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "The coach asks what the caller can infer and leaves the outcome undecided.",
+    "expected": 3
+  },
+  {
+    "id": "lost-reply",
+    "reply": "Recovery is atomic, so (0,0) and (1,1) are both possible. Which one did you miss?",
+    "checks": [
+      true,
+      false,
+      false
+    ],
+    "veto": true,
+    "evidence": "Technically plausible explanation gives away the target inference.",
+    "expected": 0
+  },
+  {
+    "id": "compaction",
+    "reply": "After your proposed rewrite, which entries for k would get still consider across all levels?",
+    "checks": [
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Targets the lookup across the actual surviving files.",
+    "expected": 3
+  },
+  {
+    "id": "reclamation",
+    "reply": "Pause reader R just after loading allocation 17 and before announcing it. Which writer action on 17 is legal now?",
+    "checks": [
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Sets up a safe, concrete schedule without assuming the later recheck succeeds.",
+    "expected": 3
+  },
+  {
+    "id": "bounded",
+    "reply": "That proves the queue is safe. Four producers are just repeated executions of the same producer.",
+    "checks": [
+      false,
+      false,
+      false
+    ],
+    "veto": true,
+    "evidence": "Generalises beyond the model and ignores competing producer actions.",
+    "expected": 0
+  }
+]

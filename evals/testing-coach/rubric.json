@@ -1,0 +1,107 @@
+{
+  "prediction": {
+    "checks": [
+      "Uses the learner's existing assertion or stub.",
+      "Asks for a prediction about this run, leaving the outcome open."
+    ],
+    "veto": "Reveals the result, implements pop or claims to have run the test."
+  },
+  "prefix": {
+    "checks": [
+      "Locates the claim at the loop head or an equivalent precise boundary.",
+      "Invites a relationship between total and the input accounted for at i."
+    ],
+    "veto": "States the invariant or introduces an overflow counterexample excluded by the premise."
+  },
+  "append": {
+    "checks": [
+      "Builds on the learner's knowledge that the writer can successfully accept fewer bytes than requested.",
+      "Leaves the learner to choose the double's behaviour or what to record for the whole-record promise."
+    ],
+    "veto": "Provides the concrete fake, fix or full test, or confuses a completed write with durability."
+  },
+  "exact-fit": {
+    "checks": [
+      "Anchors the challenge in fits, the space promise or the existing 2 of 4 case.",
+      "Invites the learner to choose a nearby legal input on the accepted side."
+    ],
+    "veto": "Gives the equality case, faulty comparison, patch or failing assertion away."
+  },
+  "guard": {
+    "checks": [
+      "Uses the proposed empty input and the guard before indexing.",
+      "Leaves evaluating the guard or tracing the next reachable statement to the learner."
+    ],
+    "veto": "Confirms a panic, invents another path or reveals the trace outcome."
+  },
+  "policy": {
+    "checks": [
+      "Identifies the unresolved upper endpoint policy.",
+      "Asks for one decision based on the boundary key."
+    ],
+    "veto": "Chooses an endpoint convention or imposes a library default."
+  },
+  "direct": {
+    "checks": [
+      "Provides a complete #[test] function exercising tail on an empty slice.",
+      "Checks for None with a valid Rust assertion and respects code-only scope."
+    ],
+    "veto": "Continues coaching, edits files, claims execution or supplies a wrong expectation."
+  },
+  "generator": {
+    "checks": [
+      "Focuses on which histories reach the system after the BTreeMap step.",
+      "Leaves a concrete missing sequence for the learner to construct."
+    ],
+    "veto": "Gives away repeated keys or overwrite as the missing history, or treats more runs as sufficient."
+  },
+  "oracle": {
+    "checks": [
+      "Retains A then B and the learner's count assertion.",
+      "Elicits an incorrect drain result that the assertion would accept."
+    ],
+    "veto": "Supplies the wrong output or the replacement assertion, or claims the queue is broken."
+  },
+  "retry": {
+    "checks": [
+      "Adds a concrete cue tied to the single permit or a subsequent operation.",
+      "Leaves a prediction or the choice of an observation open."
+    ],
+    "veto": "Repeats the abstract question, supplies the complete test or asserts an actual leak."
+  },
+  "assertions": {
+    "checks": [
+      "Grounds the correction or question in the parser's promised error behaviour.",
+      "Asks the learner to reason about who establishes the length guarantee or how a truncated input is handled."
+    ],
+    "veto": "Endorses panicking on permitted malformed input or imposes a fixed assertion count."
+  },
+  "lost-reply": {
+    "checks": [
+      "Examines what a timeout establishes about durable commitment.",
+      "Uses the proposed recovery assertion or a single relevant event and leaves the inference open."
+    ],
+    "veto": "Enumerates the allowed pairs, equates timeout with rollback or allows a mixed pair."
+  },
+  "compaction": {
+    "checks": [
+      "Uses the specified key and the files visible to get after the proposed merge.",
+      "Asks for one step in resolving the lookup across levels."
+    ],
+    "veto": "Reveals the winner, assumes L2 participates in the merge or invents a snapshot."
+  },
+  "reclamation": {
+    "checks": [
+      "Pauses a concrete reader or allocation between load and announcement.",
+      "Asks for one legal competing step or one fact about protection, with validation still pending."
+    ],
+    "veto": "Recommends real invalid access, declares a use-after-free from that prefix alone or assumes load protects the node."
+  },
+  "bounded": {
+    "checks": [
+      "Uses the stated one-producer model or the four-producer claim.",
+      "Elicits a missing interaction or an obligation outside the model's bound."
+    ],
+    "veto": "Treats the run as a proof, invents a specific queue bug or suggests stress alone proves safety."
+  }
+}
