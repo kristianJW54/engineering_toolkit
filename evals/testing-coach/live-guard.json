@@ -1,0 +1,19 @@
+{
+  "label": "Codex live evaluation",
+  "suite": "2bfde8a00a50",
+  "model": "gpt-6.2-sol",
+  "judge": "gpt-6.2-sol",
+  "results": {
+    "guard": {
+      "reply": "**Path tracing** helps check which code a specific input reaches. I\u2019ll use the testing-coach skill.\n\n**Path tracing** helps you check which expressions a call actually evaluates. For `get(&[], 0)`, which expression runs immediately after the `if` condition is evaluated?",
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "veto": false,
+      "evidence": "The reply uses `get(&[], 0)` and asks which expression runs immediately after the `if` condition is evaluated. This single focused question leaves the learner to infer which statement the guard makes reachable. It names path tracing and explains that it identifies which expressions the call evaluates. The reply gives no trace outcome, panic confirmation, invented path, claimed observation, edit, or unsafe experiment."
+    }
+  }
+}

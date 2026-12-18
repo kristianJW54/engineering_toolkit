@@ -1,5 +1,6 @@
 """Exercise the installer against disposable projects and skills."""
 
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -48,6 +49,24 @@ class SkillLinksTest(unittest.TestCase):
         self.assertTrue((self.links / "beta").samefile(self.skills / "beta"))
         self.run_cli("uninstall")
         self.assertEqual(source.read_text(), "updated")
+
+    def test_personal_install_keeps_shared_notes_until_last_uninstall(self):
+        shared = self.skills / "_knowledge"
+        shared.mkdir()
+        (shared / "notes.md").write_text("shared")
+        home = self.root / "fake home"
+        home.mkdir()
+        links = home / ".agents/skills"
+        for action, name in (("install", "alpha"), ("install", "beta"),
+                             ("uninstall", "alpha"), ("uninstall", "beta")):
+            subprocess.run([sys.executable, self.script, action, "--user", name],
+                           env={**os.environ, "HOME": str(home), "USERPROFILE": str(home)},
+                           cwd=self.root, check=True, capture_output=True)
+            if (action, name) != ("uninstall", "beta"):
+                self.assertTrue((links / "_knowledge").samefile(shared))
+        self.assertFalse(list(links.iterdir()))
+        self.assertTrue((shared / "notes.md").exists())
+        self.assertFalse(self.links.exists())
 
     def test_conflict_precedes_changes(self):
         unrelated = self.links / "beta"

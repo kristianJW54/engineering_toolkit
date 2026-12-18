@@ -55,7 +55,17 @@ def manage(action, project, names):
 
     # Check all destinations before making changes, including on uninstall.
     planned = []
-    for name in sorted(set(names) or available):
+    selected = set(names) or set(available)
+    shared = SKILLS / "_knowledge"
+    if shared.is_dir():
+        # Keep the common notes while any other installed toolkit skill needs them.
+        remaining = any(link_kind(folder / key) in ("symlink", "junction")
+                        and (folder / key).resolve() == available[key].resolve()
+                        for key in available.keys() - selected)
+        if action == "install" or not remaining:
+            available[shared.name] = shared
+            selected.add(shared.name)
+    for name in sorted(selected):
         source = available[name]
         dest = folder / name
         kind = link_kind(dest)
@@ -69,7 +79,7 @@ def manage(action, project, names):
         if action == "install":
             status = "Already linked" if kind else "Linked"
             kind = kind or create_link(source, dest)
-            if not (dest / "SKILL.md").samefile(source / "SKILL.md"):
+            if not dest.samefile(source):
                 raise ValueError(f"Cannot verify {dest}")
             print(f"{status} ({kind}) {dest} -> {source}")
         elif kind:
@@ -86,10 +96,13 @@ def manage(action, project, names):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("install", "uninstall"))
-    parser.add_argument("project", type=Path, help="existing project root")
+    parser.add_argument("--user", action="store_true", help="use ~/.agents/skills instead of a project")
     parser.add_argument("skills", nargs="*", help="skill names (default: all toolkit skills)")
-    args = parser.parse_args()
+    args = parser.parse_intermixed_args()
     try:
-        manage(args.action, args.project, args.skills)
+        if not args.user and not args.skills:
+            parser.error("provide a project directory or --user")
+        project = Path.home() if args.user else Path(args.skills.pop(0))
+        manage(args.action, project, args.skills)
     except (OSError, ValueError, RuntimeError) as error:
         parser.error(str(error))

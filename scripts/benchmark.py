@@ -48,15 +48,18 @@ def suite(name):
         index[key] = case
     require(set(index) == set(rubric), "case and rubric IDs disagree")
     require({c["level"] for c in cases} == set(LEVELS), "missing difficulty level")
-    data = json.dumps([name, cases, rubric], sort_keys=True).encode()
+    common = load(directory / "common.json")
+    require(len(common["checks"]) == 2 and all(map(present, common["checks"]))
+            and present(common["veto"]), "invalid shared grading rules")
+    data = json.dumps([name, cases, rubric, common], sort_keys=True).encode()
     return directory, index, hashlib.sha256(data).hexdigest()[:12]
 
 
 def points(row):
     require(present(row["reply"]) and present(row["evidence"]), "missing reply or rationale")
     grades = row["checks"]
-    require(isinstance(grades, list) and len(grades) == 3 and
-            all(type(g) is bool for g in grades), "expected three boolean checks")
+    require(isinstance(grades, list) and len(grades) == 4 and
+            all(type(g) is bool for g in grades), "expected four boolean checks")
     require(type(row["veto"]) is bool, "veto must be true or false")
     return 0 if row["veto"] else sum(grades)
 
@@ -79,12 +82,13 @@ def report(run, cases, version):
                 raise ValueError(f"{key} - {error}") from error
             count += 1
             subtotal += value
-            perfect += value == 3
+            perfect += value == 4
             flag = " VETO" if row["veto"] else ""
-            print(f"  {key:<20} {value}/3{flag}")
-        print(f"{level} {subtotal}/{3 * count}")
+            print(f"  {key:<20} {value}/4{flag}")
+        if count:
+            print(f"{level} {subtotal}/{4 * count}")
         total += subtotal
-    print(f"Total {total}/{3 * len(cases)} | full credit {perfect}/{len(cases)}")
+    print(f"Total {total}/{4 * len(cases)} | full credit {perfect}/{len(cases)}")
 
 
 def validate(name, directory, cases):
@@ -99,7 +103,8 @@ def validate(name, directory, cases):
             if link.startswith(("https://", "http://", "#")):
                 continue
             path = (page.parent / link.split("#")[0]).resolve()
-            require(path.is_relative_to(skill.resolve()) and path.is_file(),
+            require((path.is_relative_to(skill.resolve()) or
+                     path.is_relative_to((ROOT / "skills/_knowledge").resolve())) and path.is_file(),
                     f"{page.name} - invalid local link {link}")
     samples = load(directory / "calibration.json")
     expected = set()
@@ -107,7 +112,7 @@ def validate(name, directory, cases):
         key = row["id"]
         require(key in cases and points(row) == row["expected"], f"bad calibration {key}")
         expected.add(row["expected"])
-    require({0, 3} <= expected, "include good and incorrect calibration replies")
+    require({0, 4} <= expected, "include good and incorrect calibration replies")
     require({row["id"] for row in samples} == set(cases), "missing calibration reply")
     print(f"{name} | {len(cases)} cases | {len(samples)} calibration replies | checks passed")
 
@@ -134,7 +139,7 @@ def main():
         elif args.command == "prompt":
             print(cases[args.id]["prompt"])
         elif args.command == "start":
-            rows = {key: dict(reply="", checks=[None] * 3, veto=None, evidence="")
+            rows = {key: dict(reply="", checks=[None] * 4, veto=None, evidence="")
                     for key in cases}
             run = dict(label=args.label, suite=version, results=rows)
             with args.file.open("x", encoding="utf-8") as output:

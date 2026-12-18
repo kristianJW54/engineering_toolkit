@@ -7,7 +7,7 @@ else
     python_cmd=(python3)
 fi
 "${python_cmd[@]}" scripts/benchmark.py testing-coach validate
-"${python_cmd[@]}" scripts/test_benchmark.py
+"${python_cmd[@]}" -B scripts/test_benchmark.py
 "${python_cmd[@]}" scripts/test_skill_links.py
 work=$(mktemp -d)
 trap 'rm -f "$work/oracles.exe" "$work/oracles.pdb" && rmdir "$work"' EXIT

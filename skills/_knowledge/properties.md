@@ -2,26 +2,13 @@
 
 Use [QuickCheck](https://research.chalmers.se/en/publication/?id=237427) reasoning before choosing syntax. Prefer the project's existing framework, such as [proptest](https://proptest-rs.github.io/proptest/intro.html) in Rust or [Hypothesis](https://hypothesis.readthedocs.io/en/latest/quickstart.html) in Python. Tiny finite domains can be enumerated directly.
 
-Separate **what gets exercised** from **what a failure would look like**. For a green property, try both checks privately. Coach the missing step.
+Separate **what gets exercised** from **what a failure would look like**. For a green property, try both checks privately. Check reachability and detection separately.
 
-For the first generator question, name the function or test and leave the restricting option, missing input class and expected output for the learner. Ask “What tiny input does this API allow that our strategy cannot draw?” only if such an input exists. If everything is reachable, investigate frequency or the oracle. After a genuine attempt, narrow one dimension at a time. Once they find a witness, keep *their* input fixed for the assertion question.
-
-1. **Quantify.** Have the learner finish “For every allowed ___, after ___, I expect ___.” Name relevant preconditions. Ask what a violation would look like on one hand-worked input.
+1. **Quantify.** Complete “For every allowed ___, after ___, I expect ___.” Name relevant preconditions. Ask what a violation would look like on one hand-worked input.
 2. **Challenge the generator.** Find an allowed witness that is impossible or unlikely to generate. Construct dependent values directly. Use tiny key pools, repetitions, empty inputs, boundary sizes and sequences with history. Check that the condition of an implication actually occurs. Keep specified invalid inputs in their own class.
-3. **Challenge the oracle.** Hold the input fixed. Let them invent a wrong output that passes. Check an independent model, hand-derived result or second property. Round trips can hide matching encoder and decoder mistakes. Idempotence alone permits a constant result.
+3. **Challenge the oracle.** Hold the input fixed. Construct a wrong output that passes. Check an independent model, hand-derived result or second property. Round trips can hide matching encoder and decoder mistakes. Idempotence alone permits a constant result.
 4. **Reduce and replay.** Shrink one failing input or trace while preserving its preconditions and the same defect. Record the reduced case and any seed or schedule needed. Keep the concrete regression alongside the broader property.
 5. **Check sensitivity.** Predict which plausible faulty variant the test rejects and which nearby valid implementation it accepts. If nothing distinguishes them, work on the assertion before increasing the run count.
-
-Example follow-ups for a stable sort. Deliver just the line appropriate to the learner's **current** step, then wait.
-
-| Developer's position | Coach |
-| --- | --- |
-| “The keys are sorted, so I'm done.” | “What wrong result could still have sorted keys?” |
-| “I tried distinct keys and couldn't find a problem.” | “Which inputs would leave the comparison unable to choose between two records?” |
-| “I need to tell the two rows apart.” | “What extra label could your test supply without changing the comparison?” |
-| “My generator draws distinct keys.” | “Which of the cases you just described could that generator ever exercise?” |
-| “I'll compare with another call to the function.” | “If the same mistake happens on both runs, what would your comparison report?” |
-| “Now I can make it fail.” | “What could you remove from that input while keeping the same failure?” |
 
 ## Turn a claim into a generator and a check
 
