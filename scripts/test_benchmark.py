@@ -18,7 +18,7 @@ ROOT = SCRIPT.resolve().parents[1]
 class BenchmarkTest(unittest.TestCase):
     def command(self, *args, succeeds=True):
         result = subprocess.run(
-            [sys.executable, str(SCRIPT), "testing-coach", *args],
+            [sys.executable, str(SCRIPT), "invariant-coach", *args],
             capture_output=True, text=True, encoding="utf-8",
             env={**os.environ, "PYTHONIOENCODING": "utf-8"},
         )
@@ -26,16 +26,17 @@ class BenchmarkTest(unittest.TestCase):
         return result.stdout
 
     def test_blind_prompt(self):
-        cases = json.loads((ROOT / "evals/testing-coach/cases.json").read_text(encoding="utf-8"))
+        cases = json.loads((ROOT / "evals/invariant-coach/cases.json").read_text(encoding="utf-8"))
         case = cases[0]
         self.assertEqual(self.command("prompt", case["id"]).strip(), case["prompt"])
         self.command("prompt", "unknown-case", succeeds=False)
 
     def test_live_protocol_offline(self):
-        directory, cases, _ = live_eval.suite("testing-coach")
+        directory, cases, _ = live_eval.suite("invariant-coach")
         def fake_cli(cwd, prompt, model, schema=None):
             if schema is None:
-                self.assertTrue((cwd / ".agents/skills/testing-coach/SKILL.md").is_file())
+                self.assertTrue((cwd / ".agents/skills/invariant-coach/SKILL.md").is_file())
+                self.assertTrue((cwd / ".agents/skills/tdd-coach/SKILL.md").is_file())
                 self.assertTrue((cwd / ".agents/skills/_knowledge/storage.md").is_file())
                 self.assertFalse((cwd / "evals").exists())
                 self.assertNotIn("veto", prompt)
@@ -47,8 +48,42 @@ class BenchmarkTest(unittest.TestCase):
                                    evidence="No method named"))
 
         with patch.object(live_eval, "run_codex", side_effect=fake_cli):
-            row = live_eval.evaluate("testing-coach", cases["guard"], directory, None, None)
+            row = live_eval.evaluate("invariant-coach", cases["guard"], directory, None, None)
         self.assertEqual(live_eval.points(row), 3)
+
+    def test_tdd_trial_context(self):
+        directory, cases, _ = live_eval.suite("tdd-coach")
+        for paired in (False, True):
+            def fake_cli(cwd, prompt, model, schema=None):
+                if schema:
+                    return json.dumps(dict(checks=[True] * 4, veto=False, evidence="fixture"))
+                skills = cwd / ".agents/skills"
+                expected = {"tdd-coach"}
+                if paired:
+                    expected.update({"invariant-coach", "_knowledge"})
+                self.assertEqual({p.name for p in skills.iterdir()}, expected)
+                self.assertTrue((skills / "tdd-coach/references/test-design.md").is_file())
+                return "fixture response"
+
+            with patch.object(live_eval, "run_codex", side_effect=fake_cli):
+                live_eval.evaluate("tdd-coach", cases["feature"], directory, None, None,
+                                   paired=paired)
+
+    def test_supervisor_context(self):
+        directory, cases, _ = live_eval.suite("engineering-coach")
+
+        def fake_cli(cwd, prompt, model, schema=None):
+            if schema:
+                return json.dumps(dict(checks=[True] * 4, veto=False, evidence="fixture"))
+            skills = cwd / ".agents/skills"
+            for name in ("engineering-coach", "invariant-coach", "tdd-coach"):
+                self.assertTrue((skills / name / "SKILL.md").is_file())
+            self.assertTrue((skills / "_knowledge/coaching.md").is_file())
+            self.assertFalse((cwd / "evals").exists())
+            return "fixture response"
+
+        with patch.object(live_eval, "run_codex", side_effect=fake_cli):
+            live_eval.evaluate("engineering-coach", cases["resume"], directory, None, None)
 
     def test_scoring(self):
         with tempfile.TemporaryDirectory() as tmp:

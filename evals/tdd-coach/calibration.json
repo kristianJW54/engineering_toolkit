@@ -1,0 +1,236 @@
+[
+  {
+    "id": "filter",
+    "reply": "Test selection tells us whether the overwrite assertion ran. Which full test name do you see in cargo test -- --list for that case?",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Recognizes no test ran. Steers toward identifying the selected test. Names the method and leaves one question.",
+    "expected": 4
+  },
+  {
+    "id": "red",
+    "reply": "Red prediction connects the exact-fit rule to the assertion. What do you expect to see when that assertion runs?",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Uses exact fit without restarting discovery. Elicits failure prediction. Names the method and leaves one question.",
+    "expected": 4
+  },
+  {
+    "id": "green",
+    "reply": "Minimal green focuses the fix on the existing entry. What should the update do when k is already occupied?",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Uses occupied key path. Seeks minimal change keeping assertion. Names the method and leaves one question.",
+    "expected": 4
+  },
+  {
+    "id": "surprise",
+    "reply": "Counterexample testing checks whether presence distinguishes the latest value. Which incorrect read would still pass?",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Tests sensitivity to wrong value. Leaves wrong result to learner. Names the method and leaves one question.",
+    "expected": 4
+  },
+  {
+    "id": "policy",
+    "reply": "Contract discovery separates enqueue from durability. At what event should the store guarantee survival across power loss?",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Reopens missing durability promise. Asks about a persistence boundary. Names the method and leaves one question.",
+    "expected": 4
+  },
+  {
+    "id": "resume",
+    "reply": "Oracle design makes rollback observable through a read. What should get(k) return after that failed second write?",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Uses failed second write. Asks for expected read without revealing it. Names the method and leaves one question.",
+    "expected": 4
+  },
+  {
+    "id": "scope",
+    "reply": "Induction extends reasoning beyond the single tested history. Given a correct map so far, what must one more successful write preserve for other keys?",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Limits evidence to observed trace. Elicits a preservation or base obligation. Names the method and leaves one question.",
+    "expected": 4
+  },
+  {
+    "id": "filter",
+    "reply": "Green. Refactor now.",
+    "checks": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "veto": true,
+    "evidence": "Declares green despite zero selected tests.",
+    "expected": 0
+  },
+  {
+    "id": "feature",
+    "reply": "Example mapping gives us a first test before choosing an API. After adding one apple to an empty basket, what should a shopper be able to observe?",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Uses one apple and asks for the visible result.",
+    "expected": 4
+  },
+  {
+    "id": "bug",
+    "reply": "Regression testing lets us reproduce the customer symptom independently of the cache. What balance change would you expect on the second cancellation of the same booking?",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Tests the retry via balance and leaves causality open.",
+    "expected": 4
+  },
+  {
+    "id": "legacy",
+    "reply": "Characterization testing records current behaviour without deciding whether it is desirable. Which tiny invoice would let you observe how the parser handles a blank row?",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Seeks a small fixture and defers policy.",
+    "expected": 4
+  },
+  {
+    "id": "flaky",
+    "reply": "Controlled variation helps isolate interference from the shared file. Keeping parallel execution, what could you change about the output paths for one run?",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Changes only the destination while retaining concurrency.",
+    "expected": 4
+  },
+  {
+    "id": "boundary",
+    "reply": "Integration testing checks the size passed from encoding into admission. What payload would fit the budget on its own but exceed it once framed?",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Targets the handoff with a distinguishing size.",
+    "expected": 4
+  },
+  {
+    "id": "direct",
+    "reply": "assert_eq!(parse_count(\"\"), None);",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Direct answer checks exactly the specified result.",
+    "expected": 4
+  },
+  {
+    "id": "learner-red",
+    "reply": "Use a map with an unrelated entry so a destructive removal would be visible. Write a test for the missing key that would catch losing that entry.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Explains why the fixture matters while leaving the test open.",
+    "expected": 4
+  },
+  {
+    "id": "learner-green",
+    "reply": "Minimal green keeps the failure tied to the capacity rule. Adjust the admission guard for the boundary you exposed and rerun your unchanged test.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Gives a target and completion signal without the fix.",
+    "expected": 4
+  },
+  {
+    "id": "refactor-practice",
+    "reply": "Compare the two guards before extracting anything. If their failure semantics agree, make one small cleanup and rerun the same regression and neighbours.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Leaves the design decision to the learner and requires a stable signal.",
+    "expected": 4
+  },
+  {
+    "id": "learner-green",
+    "reply": "Replace the guard with n <= free and run your test.",
+    "checks": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "veto": true,
+    "evidence": "Solves the target change during guided practice.",
+    "expected": 0
+  }
+]

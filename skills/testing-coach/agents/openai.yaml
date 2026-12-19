@@ -1,4 +1,0 @@
-interface:
-  display_name: "Testing Coach"
-  short_description: "Practise finding invariants and designing stronger tests"
-  default_prompt: "Use $testing-coach to help me discover a failure case in the selected code and design a test for it."

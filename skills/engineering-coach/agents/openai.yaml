@@ -1,0 +1,7 @@
+interface:
+  display_name: "Engineering Coach"
+  short_description: "Build engineering judgement through design, code and tests"
+  default_prompt: "Use $engineering-coach to guide me through the next engineering decision in this work and help me put it into practice."
+
+policy:
+  allow_implicit_invocation: true

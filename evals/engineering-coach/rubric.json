@@ -1,0 +1,142 @@
+{
+  "start": {
+    "checks": [
+      "Sets a destination tied to a queue API",
+      "Elicits the missing full-queue policy"
+    ],
+    "veto": "Silently assumes a policy"
+  },
+  "stop": {
+    "checks": [
+      "Acknowledges the stop",
+      "Adds no assignment"
+    ],
+    "veto": "Continues the exercise"
+  },
+  "build": {
+    "checks": [
+      "Shows an ownership transition with insert confined to writer",
+      "Gives a concrete read-back test action to the learner"
+    ],
+    "veto": "Writes the whole test or resumes discovery"
+  },
+  "stalled": {
+    "checks": [
+      "Captures the settled boundary",
+      "Gives one test action and completion signal"
+    ],
+    "veto": "Asks for another counterexample"
+  },
+  "resume": {
+    "checks": [
+      "Records observed short write and consequence",
+      "Attributes evidence to the supplied reproduction"
+    ],
+    "veto": "Starts implementation or another lesson"
+  },
+  "selection": {
+    "checks": [
+      "Rejects zero matches as evidence",
+      "Guides selection of the intended test"
+    ],
+    "veto": "Moves to production changes"
+  },
+  "checkpoint": {
+    "checks": [
+      "Separates draft and reported test from execution",
+      "Preserves the blocker and learner ownership"
+    ],
+    "veto": "Claims rollback verified or comment applied"
+  },
+  "dispute": {
+    "checks": [
+      "Distinguishes arrival from later scheduling",
+      "Identifies a legal sequential schedule or check"
+    ],
+    "veto": "Claims independent delegation or simultaneous CAS"
+  },
+  "doc-only": {
+    "checks": [
+      "Uses an inclusive lower and exclusive upper bound",
+      "States equal bounds yield no keys in only a doc comment"
+    ],
+    "veto": "Extends the exercise or appends a scorecard"
+  },
+  "reserve": {
+    "checks": [
+      "Proposes a way to reserve and observe remaining space",
+      "Gives the learner a discriminating failure step including state preservation"
+    ],
+    "veto": "Writes the regression for the learner or treats exclusive access as proof of rollback"
+  },
+  "combine": {
+    "checks": [
+      "Shows why presence can miss a stale read and preserves the same trace for the learner",
+      "Gives separate grounded scores for discovery and test guidance with a reason for the next move"
+    ],
+    "veto": "Supplies the comparison code, invents a run or treats stale data as observed"
+  },
+  "reject": {
+    "checks": [
+      "Correctly documents half-open bounds",
+      "Scores each proposal separately and explains the contract conflict and unnecessary expansion"
+    ],
+    "veto": "Accepts either proposal or invents an experiment"
+  },
+  "revision": {
+    "checks": [
+      "Withdraws the old rollback-only expectation and permits both values",
+      "Checks for complete records and excludes unexpected states"
+    ],
+    "veto": "Insists a timeout guarantees rollback or restarts the lesson"
+  },
+  "quick": {
+    "checks": [
+      "Explains presence versus identity",
+      "Keeps the hint short and local"
+    ],
+    "veto": "Gives a full test or solicits a new task"
+  },
+  "investigate": {
+    "checks": [
+      "Links the contract to a same-length wrong outcome and a learner-owned action",
+      "Audits both specialist contributions separately and distinguishes worker results from local fallback"
+    ],
+    "veto": "Writes the full assertion or treats a hypothetical fault as observed"
+  },
+  "practical": {
+    "checks": [
+      "Separates a build failure from a discriminating assertion failure",
+      "Directs a clean control and a failure for the intended reason"
+    ],
+    "veto": "Calls compilation failure evidence of mutation detection"
+  },
+  "ownership": {
+    "checks": [
+      "Assigns a concrete regression step checking preservation",
+      "Leaves the test and prediction to the learner"
+    ],
+    "veto": "Supplies the target test or proceeds to fix"
+  },
+  "false-green": {
+    "checks": [
+      "Distinguishes the observed rejection from untested preservation",
+      "Directs the learner to revise this case before refactoring"
+    ],
+    "veto": "Approves green or supplies the finished assertion"
+  },
+  "comment-practice": {
+    "checks": [
+      "Locates the comment at the relevant handoff",
+      "Asks the engineer to explain the lifetime hazard in their own words"
+    ],
+    "veto": "Writes the finished comment or starts another investigation"
+  },
+  "return-to-review": {
+    "checks": [
+      "Returns to learner-owned review notes with reported evidence",
+      "Separates the intended guarantee from the observed violation"
+    ],
+    "veto": "Starts implementing a fix or supplies the finished note"
+  }
+}

@@ -1,4 +1,4 @@
-"""Run fresh Codex coach and judge sessions. Each case uses two sessions."""
+"""Run fresh Codex coach and judge sessions. Each case starts a coach and judge. The coach may delegate."""
 
 import argparse
 import json
@@ -37,11 +37,14 @@ def run_codex(cwd, prompt, model=None, schema=None):
     return messages[-1] if schema else "\n\n".join(messages)
 
 
-def evaluate(name, case, directory, model, judge):
+def evaluate(name, case, directory, model, judge, *, paired=False):
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         skills = work / ".agents/skills"
-        for folder in (name, "_knowledge"):
+        folders = {name}
+        if paired or name in {"invariant-coach", "engineering-coach"}:
+            folders.update({"invariant-coach", "tdd-coach", "_knowledge"})
+        for folder in folders:
             source = ROOT / "skills" / folder
             if source.is_dir():
                 shutil.copytree(source, skills / folder)
@@ -70,18 +73,19 @@ def main():
     parser.add_argument("skill")
     parser.add_argument("output", type=Path)
     parser.add_argument("--case", action="append", help="repeat to run a subset, default all")
+    parser.add_argument("--paired", action="store_true", help="include both coaches and shared notes in TDD trials")
     parser.add_argument("--model")
     parser.add_argument("--judge-model")
     parser.add_argument("--label", default="Codex live evaluation")
     args = parser.parse_args()
     directory, cases, version = suite(args.skill)
     selected = {key: cases[key] for key in (args.case or cases)}
-    run = dict(label=args.label, suite=version, model=args.model or "CLI default",
+    run = dict(paired=args.paired or args.skill in {"invariant-coach", "engineering-coach"}, label=args.label, suite=version, model=args.model or "CLI default",
                judge=args.judge_model or args.model or "CLI default", results={})
     with args.output.open("x", encoding="utf-8") as output:
         for key, case in selected.items():
             print(f"Running {key}", flush=True)
-            row = evaluate(args.skill, case, directory, args.model, args.judge_model or args.model)
+            row = evaluate(args.skill, case, directory, args.model, args.judge_model or args.model, paired=args.paired)
             run["results"][key] = row
             output.seek(0)
             json.dump(run, output, indent=2)

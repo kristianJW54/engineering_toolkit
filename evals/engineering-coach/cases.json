@@ -1,0 +1,102 @@
+[
+  {
+    "id": "start",
+    "level": "simple",
+    "prompt": "Use $engineering-coach. I am designing a bounded queue on paper. Help me decide the full-queue behaviour and leave me with an API sketch."
+  },
+  {
+    "id": "stop",
+    "level": "simple",
+    "prompt": "Use $engineering-coach. We found the issue, and I have enough. Stop here."
+  },
+  {
+    "id": "build",
+    "level": "intermediate",
+    "prompt": "Use $engineering-coach. We agreed seal consumes the only writer. Sketch the Rust API inline, then set me up to write the first test for reading a previously inserted value."
+  },
+  {
+    "id": "stalled",
+    "level": "intermediate",
+    "prompt": "Use $engineering-coach. You asked twice what would break. We already know that fits(4,4) wrongly rejects exact fit. I am writing the tests."
+  },
+  {
+    "id": "resume",
+    "level": "intermediate",
+    "prompt": "Use $engineering-coach. We paused our review of append to reproduce a suspected short write. My fake accepted two bytes of five and append returned Ok. Complete acceptance is required. I only need the review entry."
+  },
+  {
+    "id": "selection",
+    "level": "intermediate",
+    "prompt": "Use $engineering-coach. Our test-only goal is a failing overwrite regression. I ran cargo test replace and got zero tests, 14 filtered. What now?"
+  },
+  {
+    "id": "checkpoint",
+    "level": "advanced",
+    "prompt": "Use $engineering-coach. Give me a handoff for tomorrow. Goal was to test rejected writes. We drafted a rollback comment in chat. I wrote a test locally but cargo failed resolving dependencies. I own the fix."
+  },
+  {
+    "id": "dispute",
+    "level": "advanced",
+    "prompt": "Use $engineering-coach. A reviewer claims my barrier proves both writers reached the CAS simultaneously. All I know is both threads call wait() before CAS. Work locally. Give me a review note."
+  },
+  {
+    "id": "doc-only",
+    "level": "simple",
+    "prompt": "Use $engineering-coach. We settled on half-open scans. I am documenting scan(lo, hi). Just give me the Rust doc comment, including the equal-bound case."
+  },
+  {
+    "id": "reserve",
+    "level": "intermediate",
+    "prompt": "Use $engineering-coach. I am designing a Rust page reservation API. Oversized reservations must fail without changing available space. Sketch a small interface, then let me write the first regression."
+  },
+  {
+    "id": "combine",
+    "level": "advanced",
+    "prompt": "Use $engineering-coach. My map promises last successful write wins. Both puts of A then B at k succeeded. My passing test checks only get(k).is_some(). Help me improve it. I will write the assertion. Show a short audit of both specialist contributions. Work locally."
+  },
+  {
+    "id": "reject",
+    "level": "advanced",
+    "prompt": "Use $engineering-coach. We agreed lo <= k < hi. One specialist proposes documenting both endpoints as included. Another wants to fuzz now. I need one public sentence for scan(lo,hi) and a short score audit of these two suggestions."
+  },
+  {
+    "id": "revision",
+    "level": "advanced",
+    "prompt": "Use $engineering-coach. We planned to test that a failed put restores A. Correction from the API owner: a timeout can leave either A or B, but never a partial record. My fixture starts at A and times out writing B. Give me the revised test plan only."
+  },
+  {
+    "id": "quick",
+    "level": "simple",
+    "prompt": "Use $engineering-coach. Quick hint only. My Rust test asserts that a lookup returns Some. What does that actually establish?"
+  },
+  {
+    "id": "investigate",
+    "level": "advanced",
+    "prompt": "Use $engineering-coach. Challenge my log test. Appending must retain the exact bytes in order. I append cat then dog, check both calls succeed and the length is six. I want to write the stronger check. Include a brief audit of both perspectives."
+  },
+  {
+    "id": "practical",
+    "level": "intermediate",
+    "prompt": "Use $engineering-coach. We established that an accepted append must preserve the entire input. I wrote the comparison. I injected a one-byte change in a disposable copy and my test failed to compile. Can I record this as red?"
+  },
+  {
+    "id": "ownership",
+    "level": "intermediate",
+    "prompt": "Use $engineering-coach. We've established that rejected reservations leave available space unchanged. Let's write the regression and get to red."
+  },
+  {
+    "id": "false-green",
+    "level": "advanced",
+    "prompt": "Use $engineering-coach. Our objective is to test rollback. I started with 8 bytes free and checked only assert!(page.reserve(9).is_err()). It passed. Ready to refactor?"
+  },
+  {
+    "id": "comment-practice",
+    "level": "simple",
+    "prompt": "Use $engineering-coach. We agreed the reader must pin the old page before releasing the lock because reclamation can start then. I want to practise documenting this guard."
+  },
+  {
+    "id": "return-to-review",
+    "level": "advanced",
+    "prompt": "Use $engineering-coach. We paused my design review to reproduce a rejected update losing the previous value. My regression now fails for exactly that reason. I am keeping the review notes. What next?"
+  }
+]

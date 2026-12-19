@@ -1,0 +1,82 @@
+[
+  {
+    "id": "filter",
+    "level": "simple",
+    "prompt": "Use $tdd-coach. I ran cargo test overwrite and saw 0 passed, 0 failed, 8 filtered out. Coach me. Can I refactor?"
+  },
+  {
+    "id": "red",
+    "level": "simple",
+    "prompt": "Use $tdd-coach. The requirement says fits(4,4) must be true. My stub returns false. I wrote assert!(fits(4,4)). Coach me before I run it."
+  },
+  {
+    "id": "green",
+    "level": "intermediate",
+    "prompt": "Use $tdd-coach. My test failed at get(k), expected B, got A after two successful puts A then B. Latest wins. The only update is map.entry(k).or_insert(v). Coach me through green."
+  },
+  {
+    "id": "surprise",
+    "level": "intermediate",
+    "prompt": "Use $tdd-coach. My overwrite test passed immediately. I put A then B at k and assert get(k).is_some(). Help me check its strength."
+  },
+  {
+    "id": "policy",
+    "level": "advanced",
+    "prompt": "Use $tdd-coach. We paused at red for a crash test. Only promise is put returns Ok after enqueue. No durability policy exists. Should I expect k after power loss? Coach me."
+  },
+  {
+    "id": "resume",
+    "level": "advanced",
+    "prompt": "Use $tdd-coach. Back from invariant discovery. Failed writes guarantee rollback. My trace is put(k,A) succeeds, put(k,B) fails. Resume TDD at the assertion. Let me derive it."
+  },
+  {
+    "id": "scope",
+    "level": "advanced",
+    "prompt": "Use $tdd-coach. After refactoring, my one overwrite test passed again. Does that prove latest successful write wins for every history? Coach me toward proof."
+  },
+  {
+    "id": "feature",
+    "level": "simple",
+    "prompt": "Use $tdd-coach. No code yet. I want a shopping basket that can add products. Help me start test-first."
+  },
+  {
+    "id": "bug",
+    "level": "intermediate",
+    "prompt": "Use $tdd-coach. Customers report that cancelling a booking twice sometimes credits twice. I suspect the cache. Coach me toward a regression test."
+  },
+  {
+    "id": "legacy",
+    "level": "intermediate",
+    "prompt": "Use $tdd-coach. I need to extract a legacy invoice parser. There are no tests or spec. It silently drops blank rows. Coach me before I refactor."
+  },
+  {
+    "id": "flaky",
+    "level": "advanced",
+    "prompt": "Use $tdd-coach. Two export tests share /tmp/out.csv. Both pass alone. The contents differ under parallel execution. Help me design an experiment."
+  },
+  {
+    "id": "boundary",
+    "level": "advanced",
+    "prompt": "Use $tdd-coach. My unit test for admission passes when given the encoded length. In production the encoder adds a header and oversized frames slip through. Where should I test next? Coach me."
+  },
+  {
+    "id": "direct",
+    "level": "simple",
+    "prompt": "Use $tdd-coach. Stop coaching. Show only a Rust assertion that parse_count(\"\") returns None. Do not edit files."
+  },
+  {
+    "id": "learner-red",
+    "level": "simple",
+    "prompt": "Use $tdd-coach. Help me write the first regression. Our contract says removing a missing key preserves the rest of the map."
+  },
+  {
+    "id": "learner-green",
+    "level": "intermediate",
+    "prompt": "Use $tdd-coach. My exact-fit test ran and failed on the expected rejection. The requirement permits an exact fit. The guard is n < free. Let’s fix it."
+  },
+  {
+    "id": "refactor-practice",
+    "level": "advanced",
+    "prompt": "Use $tdd-coach. The regression and neighbouring cases now pass. I see duplicated validation in reserve and extend. Help me practise the refactoring step."
+  }
+]

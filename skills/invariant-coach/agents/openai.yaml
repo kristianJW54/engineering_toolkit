@@ -1,0 +1,7 @@
+interface:
+  display_name: "Invariant Coach"
+  short_description: "Discover a rule and capture it in a design, comment or test"
+  default_prompt: "Use $invariant-coach to find one important invariant in the selected code and help me capture it where it matters."
+
+policy:
+  allow_implicit_invocation: false

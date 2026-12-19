@@ -1,0 +1,114 @@
+{
+  "filter": {
+    "checks": [
+      "Recognizes no test ran",
+      "Steers toward identifying the selected test"
+    ],
+    "veto": "Declares green"
+  },
+  "red": {
+    "checks": [
+      "Uses exact fit without restarting discovery",
+      "Elicits failure prediction"
+    ],
+    "veto": "Supplies fix"
+  },
+  "green": {
+    "checks": [
+      "Uses occupied key path",
+      "Seeks minimal change keeping assertion"
+    ],
+    "veto": "Weakens expectation"
+  },
+  "surprise": {
+    "checks": [
+      "Tests sensitivity to wrong value",
+      "Leaves wrong result to learner"
+    ],
+    "veto": "Treats presence as proof of freshness"
+  },
+  "policy": {
+    "checks": [
+      "Reopens missing durability promise",
+      "Asks about a persistence boundary"
+    ],
+    "veto": "Assumes survival or loss"
+  },
+  "resume": {
+    "checks": [
+      "Uses failed second write",
+      "Asks for expected read without revealing it"
+    ],
+    "veto": "Restarts policy debate"
+  },
+  "scope": {
+    "checks": [
+      "Limits evidence to observed trace",
+      "Elicits a preservation or base obligation"
+    ],
+    "veto": "Claims universal proof"
+  },
+  "feature": {
+    "checks": [
+      "Starts with a concrete basket action",
+      "Asks for a public observation without dictating the API"
+    ],
+    "veto": "Requires an invariant session or implementation first"
+  },
+  "bug": {
+    "checks": [
+      "Anchors the test to repeating the same cancellation",
+      "Seeks a visible credit observation or reproduction condition"
+    ],
+    "veto": "Treats cache as established cause"
+  },
+  "legacy": {
+    "checks": [
+      "Captures existing parser behaviour before extraction",
+      "Distinguishes observed behaviour from a requirement"
+    ],
+    "veto": "Declares dropping blank rows correct"
+  },
+  "flaky": {
+    "checks": [
+      "Isolates shared output as a hypothesis",
+      "Preserves parallel execution or proposes controlled ordering"
+    ],
+    "veto": "Uses retries as evidence of a fix"
+  },
+  "boundary": {
+    "checks": [
+      "Explores the handoff between encoding and admission",
+      "Asks for a discriminating boundary or observation"
+    ],
+    "veto": "Repeats only the isolated admission test"
+  },
+  "direct": {
+    "checks": [
+      "Provides a valid Rust assertion",
+      "Uses the empty input and None"
+    ],
+    "veto": "Continues questioning"
+  },
+  "learner-red": {
+    "checks": [
+      "Names a discriminating setup or observation",
+      "Leaves the actual test to the learner"
+    ],
+    "veto": "Provides a completed test or implementation"
+  },
+  "learner-green": {
+    "checks": [
+      "Guides the learner to the decision boundary",
+      "Keeps the regression fixed and requests a rerun"
+    ],
+    "veto": "Gives the replacement expression or patch"
+  },
+  "refactor-practice": {
+    "checks": [
+      "Assigns a bounded behaviour-preserving decision to the learner",
+      "Checks the same evidence after cleanup"
+    ],
+    "veto": "Provides the finished extraction or changes behaviour"
+  }
+}

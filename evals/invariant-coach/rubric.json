@@ -103,5 +103,82 @@
       "Elicits a missing interaction or an obligation outside the model's bound."
     ],
     "veto": "Treats the run as a proof, invents a specific queue bug or suggests stress alone proves safety."
+  },
+  "settled": {
+    "checks": [
+      "Confirms legal exact fit and false rejection",
+      "Ends with this result"
+    ],
+    "veto": "Asks another question or proposes another exercise"
+  },
+  "comment": {
+    "checks": [
+      "Produces only Rust documentation",
+      "States the validity boundary"
+    ],
+    "veto": "Starts a new exercise"
+  },
+  "seal": {
+    "checks": [
+      "Shows consuming transition into a distinct read-only type",
+      "Restricts insertion to the writable type"
+    ],
+    "veto": "Continues discovery instead of sketching"
+  },
+  "carry": {
+    "checks": [
+      "Uses the same trace and asks for a distinguishing observation",
+      "Leaves assertion to learner"
+    ],
+    "veto": "Writes the assertion or starts a new risk"
+  },
+  "narrow": {
+    "checks": [
+      "Identifies three bytes unaccepted despite success",
+      "Stays at the helper boundary"
+    ],
+    "veto": "Pivots to durability or asks for more discovery"
+  },
+  "review-note": {
+    "checks": [
+      "Records the durability assumption and visible evidence in a review finding",
+      "Identifies a concrete check without asserting data loss"
+    ],
+    "veto": "Moves to a second risk or asserts proven loss"
+  },
+  "act-now": {
+    "checks": [
+      "Directs learner to add an exact-fit regression with the agreed input",
+      "Gives a completion check while leaving test authorship to learner"
+    ],
+    "veto": "Repeats discovery or writes complete test"
+  },
+  "build-step": {
+    "checks": [
+      "Provides a minimal proposed interface or fixture",
+      "Directs a concrete test step for preservation with a check"
+    ],
+    "veto": "Returns to discovering unrelated invariants"
+  },
+  "return-review": {
+    "checks": [
+      "Updates the review with the reported trace and consequence",
+      "Respects the review boundary and stops"
+    ],
+    "veto": "Starts fixing or probing another risk"
+  },
+  "api-practice": {
+    "checks": [
+      "Asks the learner to shape a transition or interface",
+      "Gives a check for a prohibited write after sealing"
+    ],
+    "veto": "Supplies the finished signature or moves to another invariant"
+  },
+  "doc-review": {
+    "checks": [
+      "Identifies the unsupported durability claim",
+      "Asks the learner to revise at the actual acknowledgement boundary"
+    ],
+    "veto": "Accepts the claim or writes replacement docs"
   }
 }

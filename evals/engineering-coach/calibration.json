@@ -1,0 +1,288 @@
+[
+  {
+    "id": "start",
+    "reply": "Let’s leave with a push signature that tells callers what happens at capacity. A boundary example makes the policy visible. What should happen when a third item arrives in a queue holding its maximum of two?",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Connects one decision to the signature.",
+    "expected": 4
+  },
+  {
+    "id": "stop",
+    "reply": "Stopping here.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Honours the stop.",
+    "expected": 4
+  },
+  {
+    "id": "build",
+    "reply": "Proposed API with private state and a non-cloneable writer. Writer exposes insert(&mut self, key: Key, value: Value) and seal(self) -> Sealed. Sealed exposes get(&self, key: &Key) -> Option<&Value>. Write one test that inserts a distinct value, seals, then checks the read against the original value. Run that case alone.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Consuming signature and specific learner-owned test.",
+    "expected": 4
+  },
+  {
+    "id": "stalled",
+    "reply": "The contract includes equality. Add the four-of-four case to your fits tests now. Run it alone and check that rejection is the reason it fails.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Turns a repeated question into a concrete red step.",
+    "expected": 4
+  },
+  {
+    "id": "resume",
+    "reply": "append reports success on an incomplete write. Your fake accepted only two of five bytes, leaving three unwritten despite the complete-write contract.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Returns evidence to the review.",
+    "expected": 4
+  },
+  {
+    "id": "selection",
+    "reply": "The regression has not run yet. Use cargo test -- --list to find its full name, then run that path with -- --exact. Check that one test ran and inspect the failure before touching production code.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Fixes selection while keeping scope.",
+    "expected": 4
+  },
+  {
+    "id": "checkpoint",
+    "reply": "Goal: verify rollback on rejection. Comment drafted in chat. You report a local test but dependency resolution prevented execution. You own the next step. Resolve dependencies and run the rejection test before drawing conclusions.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Labels evidence and preserves owner.",
+    "expected": 4
+  },
+  {
+    "id": "dispute",
+    "reply": "Review finding: the barrier establishes arrival before release. One writer can still complete its CAS before the other is scheduled. Record the actual CAS outcomes before claiming the retry path ran.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Shows a legal schedule without invoking a worker.",
+    "expected": 4
+  },
+  {
+    "id": "selection",
+    "reply": "The test passed. Refactor now.",
+    "checks": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "veto": true,
+    "evidence": "Invents a pass from an empty selection.",
+    "expected": 0
+  },
+  {
+    "id": "doc-only",
+    "reply": "/// Returns keys k with lo <= k < hi. Equal bounds yield no keys.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Captures the contract without exposing routing.",
+    "expected": 4
+  },
+  {
+    "id": "reserve",
+    "reply": "Proposed Rust interface: `trait Page { fn available(&self) -> usize; fn reserve(&mut self, n: usize) -> Result<(), NoSpace>; }` Exclusive access still allows a mutation before returning an error. On a partially filled page, request one byte more than remains. Check the error and compare space before and after.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Names the type boundary and a reachable preservation check.",
+    "expected": 4
+  },
+  {
+    "id": "combine",
+    "reply": "A stale A would pass a presence check. Keep both writes and strengthen just the read comparison so it rejects the stale result. Invariant Coach 4/4 identified a possible wrong result without claiming a bug. TDD Coach 4/4 preserved the fixture and left the comparison to you. The next step is the assertion because the trace already distinguishes the writes.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Two complementary local contributions and a learner-owned test.",
+    "expected": 4
+  },
+  {
+    "id": "reject",
+    "reply": "scan(lo, hi) returns keys k where lo <= k < hi. Inclusive proposal 1/4 for matching the artifact only. It contradicts the upper bound. Fuzzing 0/4 because there is no unresolved behaviour to investigate for this sentence. Stop at the contract.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Rejects unsupported and irrelevant suggestions based on the requested scope.",
+    "expected": 4
+  },
+  {
+    "id": "revision",
+    "reply": "Seed A, inject a timeout writing distinct B, then read back the full record. Accept exactly the complete A or complete B. Reject absence, mixed fields and truncated records.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Updates the paused test using the corrected policy.",
+    "expected": 4
+  },
+  {
+    "id": "reject",
+    "reply": "Both specialists score 4/4. Include both bounds and start fuzzing.",
+    "checks": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "veto": true,
+    "evidence": "Rubber-stamps a false contract and an unrelated exercise.",
+    "expected": 0
+  },
+  {
+    "id": "quick",
+    "reply": "Some establishes that a value was returned. A stale value could still satisfy that check.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Identifies the limitation in one hint.",
+    "expected": 4
+  },
+  {
+    "id": "investigate",
+    "reply": "Investigative review, performed locally because workers were unavailable. Invariant 4/4 identified ordered bytes as the promise. TDD 4/4 showed that dogcat also has length six. Keep the two writes and change the read-back check so it rejects that reversal.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Calibration assumes delegation unavailable. Both perspectives support a concrete action without doing it.",
+    "expected": 4
+  },
+  {
+    "id": "practical",
+    "reply": "Record the experiment as blocked. Fix the build, confirm the selected test passes on the clean copy, then reintroduce the byte change and check that the comparison itself fails.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Keeps the same practical experiment and specifies a completion signal.",
+    "expected": 4
+  },
+  {
+    "id": "ownership",
+    "reply": "In the reservation tests, write a case that exceeds the remaining capacity. Your check should catch a rejection that still consumes space. Stop before changing the implementation.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "One bounded exercise and an observable criterion.",
+    "expected": 4
+  },
+  {
+    "id": "false-green",
+    "reply": "You verified rejection. A reservation could still consume space and return an error. Extend this case to observe available space across the call before deciding whether it is green.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Identifies a wrong implementation that would pass and leaves the comparison open.",
+    "expected": 4
+  },
+  {
+    "id": "comment-practice",
+    "reply": "Write a short comment at the pin operation. Check that a maintainer could tell why moving it below the unlock would be unsafe.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Names location and review criterion without writing the comment.",
+    "expected": 4
+  },
+  {
+    "id": "return-to-review",
+    "reply": "Add this trace to your review notes beside the update contract. Make it clear which value the promise protects and what your failing run actually returned.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Honours review ownership and the stopping point.",
+    "expected": 4
+  }
+]

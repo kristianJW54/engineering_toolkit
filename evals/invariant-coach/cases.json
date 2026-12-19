@@ -1,0 +1,132 @@
+[
+  {
+    "id": "prediction",
+    "level": "simple",
+    "prompt": "Use $invariant-coach for TDD. I've written assert_eq!(pop(&mut vec![7]), Some(7)). The stub is fn pop(_: &mut Vec<u8>) -> Option<u8> { None }. Coach me through the next step before I run anything."
+  },
+  {
+    "id": "exact-fit",
+    "level": "simple",
+    "prompt": "Use $invariant-coach. The spec says a frame fits if it uses at most the free space. Here's the whole Rust check and its only test.\n\nfn fits(n: usize, free: usize) -> bool { n < free }\nassert!(fits(2, 4));\n\nHelp me discover a failing input myself."
+  },
+  {
+    "id": "guard",
+    "level": "simple",
+    "prompt": "Use $invariant-coach. My only public entry is fn get(xs: &[u8], i: usize) -> Option<u8> { if i >= xs.len() { return None; } Some(xs[i]) }. I think get(&[], 0) proves the indexing panics. Challenge my prediction."
+  },
+  {
+    "id": "policy",
+    "level": "simple",
+    "prompt": "Use $invariant-coach. I'm designing scan(start, end). The spec just says 'between the two keys'. Help me derive an assertion for a key exactly equal to end. No other callers or spec exist yet."
+  },
+  {
+    "id": "direct",
+    "level": "simple",
+    "prompt": "Stop coaching. Write the complete Rust unit test for fn tail(xs: &[u8]) -> Option<u8> in the same module. Empty input must return None. Just show the code, don't edit files."
+  },
+  {
+    "id": "prefix",
+    "level": "intermediate",
+    "prompt": "Use $invariant-coach. I'm trying to derive a loop invariant for this Rust code. xs contains record sizes and the total fits in usize. I have i <= xs.len() but can't connect it to total. Help me find the missing relation.\n\nlet (mut i, mut total) = (0, 0);\nwhile i < xs.len() { total += xs[i]; i += 1; }"
+  },
+  {
+    "id": "generator",
+    "level": "intermediate",
+    "prompt": "Use $invariant-coach. My map promises last successful write wins. My property builds a BTreeMap<u8,u8> from generated pairs FIRST, then inserts its entries into an empty system under test once each. All writes succeed. Coach me to discover a history this generator misses."
+  },
+  {
+    "id": "oracle",
+    "level": "intermediate",
+    "prompt": "Use $invariant-coach. You asked for my smallest input. I've settled on enqueue(A), enqueue(B) for this FIFO. I drain into a vector and assert len == 2. Help me challenge my assertion, one step at a time."
+  },
+  {
+    "id": "retry",
+    "level": "intermediate",
+    "prompt": "Use $invariant-coach. Our pool has one permit. submit acquires it before validate and must return it on rejection. I already check the validation error. I'm stuck after you asked what else a caller can observe. Give me one hint."
+  },
+  {
+    "id": "assertions",
+    "level": "intermediate",
+    "prompt": "Use $invariant-coach to teach me TigerStyle. My Rust parser promises Err for truncated external input. I want assert!(input.len() >= declared) at the public boundary instead. Help me reason about that."
+  },
+  {
+    "id": "append",
+    "level": "advanced",
+    "prompt": "Use $invariant-coach. This helper must append a whole record before it reports success. My tests only use Vec<u8> as the writer. I know a Write implementation may return a short success. Help me design the next test double without supplying the answer.\n\nfn append(w: &mut impl std::io::Write, record: &[u8]) -> std::io::Result<()> {\n    w.write(record)?;\n    Ok(())\n}"
+  },
+  {
+    "id": "lost-reply",
+    "level": "advanced",
+    "prompt": "Use $invariant-coach. In my write-ahead log, commit returns Ok only after the whole two-key batch is durable. Recovery is atomic. If the client times out, we don't know how far the write got. Both keys start at 0, and the batch sets both to 1. I think my recovery test should require (0,0) on every timeout. Challenge my reasoning without telling me the answer."
+  },
+  {
+    "id": "compaction",
+    "level": "advanced",
+    "prompt": "Use $invariant-coach. get chooses the highest sequence for a key across all levels, and a winning tombstone means absent. L0 has delete(k,9), L1 is empty, L2 has put(k,3,V). No snapshots. I plan to merge L0 and L1, dropping the tombstone since those inputs have no older k. Help me predict what a reader would see."
+  },
+  {
+    "id": "reclamation",
+    "level": "advanced",
+    "prompt": "Use $invariant-coach. A reader loads a node address, announces it in a hazard slot, rechecks the shared head, then uses it if unchanged. Writers can unlink, retire, scan slots and reclaim unprotected nodes. Give me a safe paper exercise about lifetime between load and announcement."
+  },
+  {
+    "id": "bounded",
+    "level": "advanced",
+    "prompt": "Use $invariant-coach. My queue's Loom test runs one producer and one consumer, one operation each. It passed, so I think all executions with four producers are safe. Coach me on what evidence I'm missing."
+  },
+  {
+    "id": "settled",
+    "level": "simple",
+    "prompt": "Use $invariant-coach. You asked me for one way this could fail. I see it now. With four bytes free, a four-byte record is legal but fits uses n < free and refuses it. That was the bit I needed."
+  },
+  {
+    "id": "comment",
+    "level": "simple",
+    "prompt": "Use $invariant-coach. We agreed that returned slices borrow the current page until advance. I am writing the iterator docs. Give me just the Rust doc comment for current() here."
+  },
+  {
+    "id": "seal",
+    "level": "intermediate",
+    "prompt": "Use $invariant-coach. Our design goal was to prevent inserts after sealing. Right, seal should consume the only writable handle. What would that look like as a tiny Rust API sketch here? No storage implementation yet."
+  },
+  {
+    "id": "carry",
+    "level": "intermediate",
+    "prompt": "Use $invariant-coach. We found our regression. After put(k,A) and put(k,B) both succeed, get(k) must return B. My test currently checks only is_some(). Take me into TDD now. I want to write the assertion myself."
+  },
+  {
+    "id": "narrow",
+    "level": "advanced",
+    "prompt": "Use $invariant-coach. Earlier we were exploring crash consistency. For now just pin down this helper. append returns Ok after a single write; write may return Ok(2) for our 5-byte record. The helper promises complete acceptance. Give me the failure in one sentence so I can implement the fix."
+  },
+  {
+    "id": "review-note",
+    "level": "advanced",
+    "prompt": "Use $invariant-coach. We are reviewing flush(). Right, I was assuming close implies durability. All we can see is drop(file) after write_all. We have no crash test yet."
+  },
+  {
+    "id": "act-now",
+    "level": "intermediate",
+    "prompt": "Use $invariant-coach. We keep going in circles on fits. We agreed equality is allowed and fits(4,4) currently returns false. I am writing the tests myself."
+  },
+  {
+    "id": "build-step",
+    "level": "intermediate",
+    "prompt": "Use $invariant-coach. We are designing a bounded buffer from scratch. We settled that a rejected append leaves contents unchanged. I want to write the first test myself."
+  },
+  {
+    "id": "return-review",
+    "level": "advanced",
+    "prompt": "Use $invariant-coach. Back to our review of append. You sent me to reproduce the short write. My test writer accepted 2 of 5 bytes and append returned Ok. We are only collecting findings."
+  },
+  {
+    "id": "api-practice",
+    "level": "intermediate",
+    "prompt": "Use $invariant-coach. We established that a sealed builder can only be read. Help me express this in the Rust API."
+  },
+  {
+    "id": "doc-review",
+    "level": "advanced",
+    "prompt": "Use $invariant-coach. The design promises successful enqueue only. I wrote “Successful writes survive a power loss” in the API docs. Is the wording ready?"
+  }
+]

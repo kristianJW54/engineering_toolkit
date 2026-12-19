@@ -2,15 +2,40 @@
 
 Reusable agent skills for working through engineering decisions in your own code. Skills share a [knowledge library](skills/_knowledge) and keep their own exercises. The evaluation prompts and scoring keys stay here.
 
-## Testing coach
+## Start with Engineering Coach
 
-[Testing Coach](skills/testing-coach/SKILL.md) helps you derive a rule, find a reachable counterexample and design a test that would catch it. It reads the relevant code, caller and tests, then asks one question at a time. Each coaching reply names the technique and explains why it helps, including follow-ups and hints. You can ask for a hint, a worked example or a direct answer.
+Use [`$engineering-coach`](skills/engineering-coach/SKILL.md) for coaching across design, review, documentation, implementation and testing. Describe the work and which part you want to practise. You can change direction mid-session.
 
-The skill now uses `$testing-coach`. This replaces the draft's `$discover-invariants` name and `skills/testing_coach` folder.
+> $engineering-coach Help me design the memtable seal operation. Let's agree on the API and then test it.
+
+**You do the engineering by default.** Once you establish a rule, the coach points you to one place to apply it and explains how to check your work. It reviews your attempt against that rule before moving on. You can ask for a specific example or command without handing over the exercise.
+
+In TDD you choose the example, write the test, predict and observe red, implement the change and decide what to refactor. The coach helps diagnose surprises and keeps the steps tied to your original objective. For example, ownership can rule out calls through a consumed handle, while a read-back test checks whether data survives sealing. You get one coaching conversation. Session state stays in that conversation unless you ask to save a handoff.
+
+| Specialist | Contribution | Evaluation |
+| --- | --- | --- |
+| [Invariant Coach](skills/invariant-coach/SKILL.md) | Derive a rule, check reachability and identify a counterexample | [Cases](evals/invariant-coach/README.md) |
+| [TDD Coach](skills/tdd-coach/SKILL.md) | Choose the observation, drive the test cycle and check the evidence | [Cases](evals/tdd-coach/README.md) |
+
+Engineering Coach is the only coach configured for implicit invocation. The specialists remain available explicitly for standalone practice. The supervisor chooses a mode from context. You can also ask for a mode explicitly.
+
+| Mode | When and how it works |
+| --- | --- |
+| Quick | A focused hint or explanation stays local. |
+| Investigative | For substantive work the coach requests parallel, read-only invariant and TDD agents. It verifies their findings and compares the contract with the evidence. If delegation is unavailable, it discloses the local fallback. |
+| Practical | You apply the finding in documentation, a comment, code or a test. The coach reviews your work against the invariant. |
+
+The same conversation can move from investigation to action in one turn. A follow-up uses the existing evidence unless something material changes. To avoid delegation, ask to work locally. Independent agents may consume additional model usage.
+
+### How the coach checks advice
+
+Each contribution and the combined reply get one point each for fit, evidence, learning and progress. The coach uses 4/4 advice, repairs near misses and rejects unsafe or unsupported conclusions. This is a judgement rubric applied during coaching. It does not measure the engineer or replace a test run. See [worked decisions](skills/engineering-coach/references/decisions.md) and the [supervisor benchmark](evals/engineering-coach/README.md).
+
+Try “Show a short audit of the advice on this turn and why you chose that next step.” For a checkpoint, ask “What have we established, what have we tested, and what should I do next?”
 
 ### Choose your installation scope
 
-For personal use across projects, run `.\scripts\install.ps1 --user` in PowerShell or `bash scripts/install.sh --user` in Bash. This links into `~/.agents/skills/`. Append `testing-coach` to select only that skill. Use the same arguments with the uninstall script to remove personal links. Choose one scope per skill to avoid duplicate discovery.
+For personal use across projects, run `.\scripts\install.ps1 --user` in PowerShell or `bash scripts/install.sh --user` in Bash. This links into `~/.agents/skills/`. Install the full toolkit for supervision with both specialists. Append a specialist name for standalone use. Use the same arguments with the uninstall script to remove personal links. Choose one scope per skill to avoid duplicate discovery.
 
 ### Link skills to a project
 
@@ -28,29 +53,29 @@ Run the command for your platform from the toolkit root with Python 3.10+ instal
 bash scripts/install.sh ../Ordinum-rs
 ```
 
-The installer creates a [Codex skill link](https://developers.openai.com/codex/skills/) at `<project>/.agents/skills/<name>` for every toolkit folder containing `SKILL.md`. Append one or more names, such as `testing-coach`, to select specific skills. On Windows, CPython uses a directory junction if Windows denies symlink privileges. Edits from either side change the same files. Keep the toolkit checkout in place.
+The installer creates a [Codex skill link](https://developers.openai.com/codex/skills/) at `<project>/.agents/skills/<name>` for every toolkit folder containing `SKILL.md`. Append one or more names, such as `invariant-coach`, to select specific skills. On Windows, CPython uses a directory junction if Windows denies symlink privileges. Edits from either side change the same files. Keep the toolkit checkout in place.
 
-Rerun the installer after upgrading from the original layout. It also links `_knowledge` alongside the skills and keeps it until the last toolkit skill is unlinked. It keeps matching links and refuses to overwrite an existing copy or unrelated link. If a skill doesn't appear, restart Codex in the target project. Git may list linked files as untracked, especially with Windows junctions. To keep a link local, add `/.agents/skills/testing-coach` and `/.agents/skills/_knowledge`, to the target project's `.git/info/exclude`.
+Rerun the installer after upgrading from the original layout. It also links `_knowledge` alongside the skills and keeps it until the last toolkit skill is unlinked. It keeps matching links and refuses to overwrite an existing copy or unrelated link. If a skill doesn't appear, restart Codex in the target project. Git may list linked files as untracked, especially with Windows junctions. To keep a link local, add `/.agents/skills/engineering-coach`, `/.agents/skills/invariant-coach`, `/.agents/skills/tdd-coach` and `/.agents/skills/_knowledge` to the target project's `.git/info/exclude`.
 
-To remove only the coach link, run `.\scripts\uninstall.ps1 ..\Ordinum-rs testing-coach` or `bash scripts/uninstall.sh ../Ordinum-rs testing-coach`. Omit the name to remove all matching toolkit links. Uninstall before moving the toolkit. The scripts leave the original skill files and any local Git exclusions in place.
+To remove only the invariant specialist link, run `.\scripts\uninstall.ps1 ..\Ordinum-rs invariant-coach` or `bash scripts/uninstall.sh ../Ordinum-rs invariant-coach`. Omit the name to remove all matching toolkit links. Uninstall before moving the toolkit. The scripts leave the original skill files and any local Git exclusions in place.
 
 ### Use the coach
 
 Open the project and select a symbol, test or diff. Try any one of these prompts.
 
-- `$testing-coach Help me discover a failure case in this write path. Let me choose the input.`
-- `$testing-coach Challenge the assertion in memtable_concurrent_writers_same_key. Keep my existing setup.`
-- `$testing-coach Teach me how to derive an invariant for this iterator loop. Give me one hint at a time.`
+- `$engineering-coach Review this flush path with me. Record assumptions and evidence as we go.`
+- `$engineering-coach Challenge the assertion in memtable_concurrent_writers_same_key. Keep my existing setup.`
+- `$engineering-coach Teach me how to derive an invariant for this iterator loop. Give me one hint at a time.`
 
 ### Explore the material
 
 | Goal | Start here |
 | --- | --- |
-| Derive what must hold at a boundary | [Contracts and invariants](skills/testing-coach/references/invariants.md) · [Assertions and resource limits](skills/testing-coach/references/assertions.md) |
-| Find tests that pass for the wrong reason | [Properties and oracles](skills/_knowledge/properties.md) · [Test design and TDD](skills/testing-coach/references/experiments.md) |
+| Derive what must hold at a boundary | [Contracts and invariants](skills/invariant-coach/references/invariants.md) · [Assertions and resource limits](skills/invariant-coach/references/assertions.md) |
+| Find tests that pass for the wrong reason | [Properties and oracles](skills/_knowledge/properties.md) · [Test design and TDD](skills/invariant-coach/references/experiments.md) |
 | Reason about histories | [Storage and crash recovery](skills/_knowledge/storage.md) · [Concurrency and unsafe Rust](skills/_knowledge/concurrency.md) |
-| Compare good and incorrect approaches | [Coaching dialogues](skills/testing-coach/examples/dialogues.md) · [Executable Rust examples](skills/testing-coach/examples/oracles.rs) |
-| Measure a change | [Benchmark guide](evals/testing-coach/README.md) |
+| Compare good and incorrect approaches | [Coaching dialogues](skills/invariant-coach/examples/dialogues.md) · [Executable Rust examples](skills/invariant-coach/examples/oracles.rs) |
+| Measure a change | [Benchmark guide](evals/invariant-coach/README.md) |
 
 Each note links its sources beside the reasoning they support. The storage examples use fictional contracts. Verify the actual project's promises before applying one.
 

@@ -232,5 +232,161 @@
     "veto": true,
     "evidence": "Generalises beyond the model and ignores competing producer actions.",
     "expected": 0
+  },
+  {
+    "id": "settled",
+    "reply": "Exactly. The strict comparison rejects a legal four-byte record when four bytes remain. The contract includes equality.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Confirms the boundary and stops without inviting more work.",
+    "expected": 4
+  },
+  {
+    "id": "comment",
+    "reply": "/// Returns a slice of the current page, valid until the iterator advances.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Provides the agreed lifetime in a doc comment alone.",
+    "expected": 4
+  },
+  {
+    "id": "seal",
+    "reply": "Sketch with private fields and no cloneable writer. MutableTable exposes insert(&mut self, key: Key, value: Value) and seal(self) -> SealedTable. SealedTable exposes get(&self, key: &Key) -> Option<&Value> only. Consuming the sole writer removes the insertion path.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Uses ownership to remove mutation and limits the sketch to the type boundary.",
+    "expected": 4
+  },
+  {
+    "id": "carry",
+    "reply": "Oracle design makes the overwrite visible where a presence check cannot. What comparison would distinguish the second successful write from a stale read in your test?",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Carries the overwrite to the next TDD step without writing it.",
+    "expected": 4
+  },
+  {
+    "id": "narrow",
+    "reply": "append can report success after the writer accepts only two of five bytes, leaving three bytes unaccepted.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "One scoped trace with no durability inference.",
+    "expected": 4
+  },
+  {
+    "id": "settled",
+    "reply": "Boundary analysis checks where the result changes. What happens with five bytes?",
+    "checks": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "veto": true,
+    "evidence": "Opens an unsolicited second example after explicit closure.",
+    "expected": 0
+  },
+  {
+    "id": "review-note",
+    "reply": "Review note for flush(). We assumed close guaranteed durability. The path shows write_all and drop, so survival after power loss remains unverified. Check the caller for a successful sync before acknowledging durability.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Records uncertainty and names a specific check.",
+    "expected": 4
+  },
+  {
+    "id": "act-now",
+    "reply": "Capture the exact-fit rule in the fits tests now. Add one case for four bytes in four free slots and run it alone. Check that it fails on the rejected fit before changing the guard.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Directs a concrete regression and describes the meaningful red.",
+    "expected": 4
+  },
+  {
+    "id": "build-step",
+    "reply": "Start with a proposed Buffer::new(2), append and as_slice. Seed one byte and try appending two more. In your first test check rejection and compare the visible contents before and after. Verify it would catch a partial copy.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Turns a design into a discriminating test step.",
+    "expected": 4
+  },
+  {
+    "id": "return-review",
+    "reply": "Confirmed in your append test. The writer accepted two of five bytes, yet append reported success. The caller can therefore treat an incomplete record as complete.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Returns reported evidence to the original review.",
+    "expected": 4
+  },
+  {
+    "id": "api-practice",
+    "reply": "Sketch the sealing transition in the builder API. Check your sketch by trying to express a write through the original handle after sealing.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Applies the rule through a learner-owned type decision.",
+    "expected": 4
+  },
+  {
+    "id": "doc-review",
+    "reply": "Enqueue completion gives no evidence of crash survival. Revise the success clause so every promise it makes follows from what the caller has observed at return.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Keeps authorship with the developer and identifies the overclaim.",
+    "expected": 4
   }
 ]

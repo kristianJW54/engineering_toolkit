@@ -1,0 +1,7 @@
+interface:
+  display_name: "TDD Coach"
+  short_description: "Design the first test, diagnose failures and guide a fix"
+  default_prompt: "Use $tdd-coach to help me choose the first test for this behaviour and guide me through red, green and refactoring."
+
+policy:
+  allow_implicit_invocation: false
