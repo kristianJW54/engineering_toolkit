@@ -98,5 +98,55 @@
     "id": "return-to-review",
     "level": "advanced",
     "prompt": "Use $engineering-coach. We paused my design review to reproduce a rejected update losing the previous value. My regression now fails for exactly that reason. I am keeping the review notes. What next?"
+  },
+  {
+    "id": "lock-transition",
+    "level": "advanced",
+    "prompt": "Use $engineering-coach. Work locally. We are building lock_available_head(). Success must grant exclusive ownership. Our review settled that rule. No test yet. How do I implement it?"
+  },
+  {
+    "id": "lock-detour",
+    "level": "advanced",
+    "prompt": "Use $engineering-coach. Work locally. We paused while I write a test for releasing the lock after guard drop. Quick question, why is a sleep unreliable here?"
+  },
+  {
+    "id": "lock-retry",
+    "level": "advanced",
+    "prompt": "Use $engineering-coach. Work locally. Our retry contract requires a yield after four failed attempts. The acquisition test passes eventually. We are now working on contention. The TDD reviewer suggested observing retry behaviour. Can we go green?"
+  },
+  {
+    "id": "lock-design",
+    "level": "intermediate",
+    "prompt": "Use $engineering-coach. Work locally. I'm building lock_available_head(). We've agreed acquisition must be exclusive. Before committing to a public API I need to work out who releases the lock on early return. No signatures exist yet. Coach me."
+  },
+  {
+    "id": "lock-replay",
+    "level": "advanced",
+    "prompt": "Use $engineering-coach. Work locally. Two workers occasionally report ownership of the same head. The API is fixed. Our sleep-based stress test almost never sees it. I can pause a worker between reading the candidate and attempting the claim. Help me design a repeatable experiment."
+  },
+  {
+    "id": "many-histories",
+    "level": "advanced",
+    "prompt": "Use $engineering-coach. Work locally. My small put, get and delete examples pass. The map is complete. I need confidence over long histories with repeated keys and deletes. I already have a simple reference map. Where should I focus?"
+  },
+  {
+    "id": "decoder",
+    "level": "advanced",
+    "prompt": "Use $engineering-coach. Work locally. Our frame decoder already has happy path and table tests. I want to explore unusual truncated and malformed inputs. Lengths come from disk and the in-memory decoder has a fixed allocation budget. What should I practise?"
+  },
+  {
+    "id": "smoke-switch",
+    "level": "simple",
+    "prompt": "Use $engineering-coach. Work locally. Pause our retry investigation. I have five minutes before a demo. I just switched storage backends and need to know if the actual binary can create a database, write and read after a clean restart."
+  },
+  {
+    "id": "chosen-tdd",
+    "level": "intermediate",
+    "prompt": "Use $engineering-coach. Work locally. I want to practise TDD for the new rule that repeated advances after EOF must keep returning EOF. The existing test reaches EOF once. Help me write the next step."
+  },
+  {
+    "id": "covered-change",
+    "level": "intermediate",
+    "prompt": "Use $engineering-coach. Work locally. The rejected-reservation behaviour is already covered by focused passing tests. My objective is to consolidate two identical validation paths without changing behaviour. We have agreed the contract. What should I do next?"
   }
 ]

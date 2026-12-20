@@ -13,7 +13,7 @@ Use one row only. Select tools after identifying an observable difference. Let t
 | Byte parsing or untrusted inputs | Fuzz a bounded parser with valid seeds and near-valid mutations. Define a semantic check in addition to absence of crashes. | “What should become impossible to return if the last byte of a required field is missing?” |
 | Existing tests all pass | Use [mutation testing](https://pitest.org/quickstart/basic_concepts/) as a thought experiment. Change one comparison, drop one write or return a constant. Confirm the change is observable under the contract. | “Which assertion would reject this hypothetical implementation that always reports failure?” |
 
-## Close the TDD loop
+## When a test should drive the next change
 
 Follow [test-driven development](https://martinfowler.com/bliki/TestDrivenDevelopment.html) one decision at a time. Skip steps already demonstrated.
 

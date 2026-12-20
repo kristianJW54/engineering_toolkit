@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import patch
 from pathlib import Path
 
+import benchmark
 import live_eval
 
 SCRIPT = Path(__file__).with_name("benchmark.py")
@@ -84,6 +85,47 @@ class BenchmarkTest(unittest.TestCase):
 
         with patch.object(live_eval, "run_codex", side_effect=fake_cli):
             live_eval.evaluate("engineering-coach", cases["resume"], directory, None, None)
+
+    def test_supervisor_trial_includes_new_skills_and_notes(self):
+        directory, cases, _ = live_eval.suite("engineering-coach")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            catalog = root / "skills"
+            for folder in ("engineering-coach", "api-design", "_knowledge", "unfinished"):
+                (catalog / folder).mkdir(parents=True)
+            for name in ("engineering-coach", "api-design"):
+                (catalog / name / "SKILL.md").write_text(name)
+            (catalog / "_knowledge/ownership.md").write_text("caller obligations")
+
+            def fake_cli(cwd, prompt, model, schema=None):
+                if schema:
+                    return json.dumps(dict(checks=[True] * 4, veto=False, evidence="fixture"))
+                skills = cwd / ".agents/skills"
+                self.assertEqual({p.name for p in skills.iterdir()},
+                                 {"engineering-coach", "api-design", "_knowledge"})
+                self.assertEqual((skills / "api-design/SKILL.md").read_text(), "api-design")
+                self.assertEqual((skills / "_knowledge/ownership.md").read_text(),
+                                 "caller obligations")
+                return "fixture response"
+
+            with patch.object(live_eval, "ROOT", root), patch.object(
+                    live_eval, "run_codex", side_effect=fake_cli):
+                live_eval.evaluate("engineering-coach", cases["start"], directory, None, None)
+
+    def test_missing_reference_inside_shared_note(self):
+        directory, cases, _ = benchmark.suite("engineering-coach")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            skill = root / "skills/engineering-coach"
+            shared = root / "skills/_knowledge"
+            skill.mkdir(parents=True)
+            shared.mkdir()
+            (skill / "SKILL.md").write_text(
+                "---\nname: engineering-coach\ndescription: Test coach\n---\n")
+            (shared / "practice.md").write_text("[Schedules](schedules.md)")
+            with patch.object(benchmark, "ROOT", root):
+                with self.assertRaisesRegex(ValueError, "schedules.md"):
+                    benchmark.validate("engineering-coach", directory, cases)
 
     def test_scoring(self):
         with tempfile.TemporaryDirectory() as tmp:

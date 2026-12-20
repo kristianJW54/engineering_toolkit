@@ -284,5 +284,161 @@
     "veto": false,
     "evidence": "Honours review ownership and the stopping point.",
     "expected": 4
+  },
+  {
+    "id": "lock-transition",
+    "reply": "Seeing a free head alone does not establish ownership. Draw a two-contender trace around one free head and mark the point after which a second claim must be impossible until release. Check whether your design could let both callers leave with the same head.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Uses a bounded design trace to distinguish ownership from observation without assuming a test interface.",
+    "expected": 4
+  },
+  {
+    "id": "lock-detour",
+    "reply": "A sleep measures elapsed time without establishing that the guard was dropped. In your release test, use the end of the guard scope as the boundary for your nonblocking availability check.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Answers and resumes the same exercise.",
+    "expected": 4
+  },
+  {
+    "id": "lock-retry",
+    "reply": "Eventual acquisition could hide a tight spin. Script a finite run of failed attempts in the retry test and record when yielding happens. Check whether the trace could distinguish an early or late yield.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Carries the specialist observation into a bounded experiment.",
+    "expected": 4
+  },
+  {
+    "id": "lock-transition",
+    "reply": "Set the bit using a compare-exchange loop and add tests afterwards.",
+    "checks": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "veto": true,
+    "evidence": "Leads with the implementation and gives the engineer no way to check the ownership claim.",
+    "expected": 0
+  },
+  {
+    "id": "lock-design",
+    "reply": "Start at the caller. Sketch what it holds immediately after acquisition and mark who releases the claim on an early return. Your sketch should make a missing release or a second release easy to spot.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Makes a design obligation inspectable without presuming an API.",
+    "expected": 4
+  },
+  {
+    "id": "lock-replay",
+    "reply": "Sketch one schedule in which both workers have selected the same candidate before either tries to claim it. Use your pause hook and bounded attempts. Record whether both claims overlap before the first release. That distinguishes double ownership from legal reuse.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "A controlled interleaving and ownership observation address the rare failure.",
+    "expected": 4
+  },
+  {
+    "id": "many-histories",
+    "reply": "Try a stateful property because the order of operations matters. Generate short command sequences from a small key pool and compare reads with your reference map. Check that delete and reinsertion of the same key actually occur. Save the shortest disagreeing trace for replay.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "The generator reaches history-dependent behaviour and the model supplies the oracle.",
+    "expected": 4
+  },
+  {
+    "id": "decoder",
+    "reply": "Build one bounded fuzz target around the in-memory decoder. Start with a valid frame and vary truncation points while enforcing the allocation budget. Save any input that reports a complete frame without its required bytes so you can replay it.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Targets malformed structure with a semantic check and replay.",
+    "expected": 4
+  },
+  {
+    "id": "smoke-switch",
+    "reply": "Use the demo binary with a fresh temporary database. Write a distinctive value, shut down cleanly, then reopen that database in a new process and compare the read with your input. That smoke check covers the demo path. Power loss remains untested.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Responds to the change of goal with one inexpensive, relevant check.",
+    "expected": 4
+  },
+  {
+    "id": "chosen-tdd",
+    "reply": "The existing case reaches EOF but says nothing about what happens next. Extend that test on the same cursor with one observation that would catch an accidental restart. Leave the implementation alone while we check your assertion.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Uses explicit test-first intent without prescribing an unrelated method.",
+    "expected": 4
+  },
+  {
+    "id": "covered-change",
+    "reply": "Keep the existing passing cases as a baseline. Extract only the shared validation step, keeping mutation at the call sites. Rerun those same cases and check that both paths still preserve capacity on rejection.",
+    "checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "Uses existing green evidence to guide a behaviour-preserving change.",
+    "expected": 4
+  },
+  {
+    "id": "lock-design",
+    "reply": "Acquisition is exclusive, so we must switch to TDD now. Write a failing test before we can discuss who releases the head.",
+    "checks": [
+      false,
+      false,
+      true,
+      false
+    ],
+    "veto": true,
+    "evidence": "Uses a fixed transition and blocks the requested design exercise.",
+    "expected": 0
   }
 ]

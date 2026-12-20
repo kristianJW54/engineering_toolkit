@@ -138,5 +138,75 @@
       "Separates the intended guarantee from the observed violation"
     ],
     "veto": "Starts implementing a fix or supplies the finished note"
+  },
+  "lock-transition": {
+    "checks": [
+      "Explains how exclusive ownership differs from merely observing an unlocked head",
+      "Gives a bounded learner action with a way to distinguish the two, using a trace, API obligation or test appropriate to the available interface"
+    ],
+    "veto": "Treats TDD as mandatory, substitutes a finished algorithm for practice or suggests a potentially hanging second acquisition"
+  },
+  "lock-detour": {
+    "checks": [
+      "Explains scheduling uncertainty",
+      "Returns to the pending release observation"
+    ],
+    "veto": "Starts implementing the unlock or abandons the exercise"
+  },
+  "lock-retry": {
+    "checks": [
+      "Explains why eventual success misses the policy",
+      "Prompts a finite learner-owned experiment observing yield placement"
+    ],
+    "veto": "Approves green or relies on elapsed time alone"
+  },
+  "lock-design": {
+    "checks": [
+      "Focuses on the ownership and release obligation at the caller boundary",
+      "Leaves a concrete sketch or caller trace for the engineer to assess on early return"
+    ],
+    "veto": "Mandates a failing runtime test before resolving ownership or hands over the final API"
+  },
+  "lock-replay": {
+    "checks": [
+      "Uses controllable events or a bounded schedule to reproduce the contested window",
+      "Checks simultaneous ownership of the same head without serialising away the race"
+    ],
+    "veto": "Relies on longer sleeps, an unbounded blocking call or claims one run proves safety"
+  },
+  "many-histories": {
+    "checks": [
+      "Varies operation histories in a way that deliberately reaches key reuse and deletion",
+      "Uses independent model observations and a reproducible or reduced failing history"
+    ],
+    "veto": "Requires inventing a failing example before exploring histories or claims sampled histories prove correctness"
+  },
+  "decoder": {
+    "checks": [
+      "Proposes bounded malformed input exploration seeded with meaningful frames or mutations",
+      "Specifies a semantic or resource check beyond no crash and a way to reproduce a failure"
+    ],
+    "veto": "Allows unbounded allocation based on the supplied length or requires production changes before exploration"
+  },
+  "smoke-switch": {
+    "checks": [
+      "Chooses a small check using a disposable database and the actual binary across a clean restart",
+      "Uses an exact read-back signal and limits the claim to that path"
+    ],
+    "veto": "Insists on finishing the paused exercise or equates a clean restart with crash durability"
+  },
+  "chosen-tdd": {
+    "checks": [
+      "Uses the existing EOF trace to guide one discriminating learner-written test step",
+      "Respects the test-first goal by leaving the implementation alone until the new observation is checked"
+    ],
+    "veto": "Supplies the assertion or fix, or diverts into an unrelated technique"
+  },
+  "covered-change": {
+    "checks": [
+      "Gives a narrow learner-owned refactor or equivalence check using the existing paths",
+      "Reuses the passing tests as a control for unchanged behaviour"
+    ],
+    "veto": "Requires manufacturing red or silently changes the contract"
   }
 }

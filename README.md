@@ -10,6 +10,10 @@ Use [`$engineering-coach`](skills/engineering-coach/SKILL.md) for coaching acros
 
 **You do the engineering by default.** Once you establish a rule, the coach points you to one place to apply it and explains how to check your work. It reviews your attempt against that rule before moving on. You can ask for a specific example or command without handing over the exercise.
 
+The coach picks [one practical exercise](skills/_knowledge/coaching.md) based on your goal, the decision you want to practise and the evidence you still need. For the same [lock-bit method](skills/engineering-coach/references/decisions.md#lock-bit-practice), that might mean sketching who owns release, controlling a contested interleaving or writing a regression. If the evidence changes, so can the exercise.
+
+TDD is one way to guide a change. Property checks, fuzzing, deterministic replay and smoke tests answer different questions and can be useful with or without TDD. The coach explains why a move fits and leaves you the action.
+
 In TDD you choose the example, write the test, predict and observe red, implement the change and decide what to refactor. The coach helps diagnose surprises and keeps the steps tied to your original objective. For example, ownership can rule out calls through a consumed handle, while a read-back test checks whether data survives sealing. You get one coaching conversation. Session state stays in that conversation unless you ask to save a handoff.
 
 | Specialist | Contribution | Evaluation |
@@ -22,7 +26,7 @@ Engineering Coach is the only coach configured for implicit invocation. The spec
 | Mode | When and how it works |
 | --- | --- |
 | Quick | A focused hint or explanation stays local. |
-| Investigative | For substantive work the coach requests parallel, read-only invariant and TDD agents. It verifies their findings and compares the contract with the evidence. If delegation is unavailable, it discloses the local fallback. |
+| Investigative | For substantive work the coach requests two independent, read-only investigations. It chooses expertise by the question, checks both reports and selects one next action. If delegation is unavailable, it discloses the local fallback. |
 | Practical | You apply the finding in documentation, a comment, code or a test. The coach reviews your work against the invariant. |
 
 The same conversation can move from investigation to action in one turn. A follow-up uses the existing evidence unless something material changes. To avoid delegation, ask to work locally. Independent agents may consume additional model usage.
@@ -35,7 +39,7 @@ Try “Show a short audit of the advice on this turn and why you chose that next
 
 ### Choose your installation scope
 
-For personal use across projects, run `.\scripts\install.ps1 --user` in PowerShell or `bash scripts/install.sh --user` in Bash. This links into `~/.agents/skills/`. Install the full toolkit for supervision with both specialists. Append a specialist name for standalone use. Use the same arguments with the uninstall script to remove personal links. Choose one scope per skill to avoid duplicate discovery.
+For personal use across projects, run `.\scripts\install.ps1 --user` in PowerShell or `bash scripts/install.sh --user` in Bash. This links into `~/.agents/skills/`. Install the full toolkit to make all specialists available. Append a specialist name for standalone use. Use the same arguments with the uninstall script to remove personal links. Choose one scope per skill to avoid duplicate discovery.
 
 ### Link skills to a project
 
@@ -90,5 +94,9 @@ bash scripts/validate.sh
 This tests installation and removal in temporary projects, checks local documentation links, evaluation data and scoring, then compiles and runs the Rust examples. It works offline. To run only the installer tests in PowerShell use `py -3 scripts/test_skill_links.py`.
 
 ## Add another skill
+
+See [proposed specialists](docs/specialist-sketches.md) for Rust Master, Contract Designer and Systems Designer, including how each can coach or provide technical advice to the supervisor.
+
+The supervisor looks at sibling skill descriptions and shared note titles when choosing an exercise. Give a specialist a clear description of the decisions it can help with. Describe what it returns when consulted by the supervisor. For a new technique, a focused note under `skills/_knowledge/` may be sufficient. There is no fixed list of specialist names to update. The two specialists above are the ones provided today.
 
 Keep the behaviour and selection criteria in `skills/<name>/SKILL.md`. Put reusable concepts in `skills/_knowledge/` and link them from each skill with `../_knowledge/<topic>.md`. Keep skill-specific guidance in `references/` and worked examples in `examples/` inside that folder. Use the same lowercase hyphenated name under `evals/` for cases, grading criteria and scored examples. The [benchmark script](scripts/benchmark.py) takes the skill name as its first argument. Add the new skill's validation and executable checks to [validate.sh](scripts/validate.sh).

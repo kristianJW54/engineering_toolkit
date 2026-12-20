@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import re
+from itertools import chain
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -93,18 +94,19 @@ def report(run, cases, version):
 
 def validate(name, directory, cases):
     skill = ROOT / "skills" / name
+    shared = ROOT / "skills/_knowledge"
     entry = (skill / "SKILL.md").read_text(encoding="utf-8")
     fields = entry.split("---\n", 2)
     require(len(fields) == 3 and fields[0] == "" and
             f"name: {name}" in fields[1].splitlines() and
             re.search(r"^description: \S", fields[1], re.M), "check skill frontmatter")
-    for page in skill.rglob("*.md"):
+    for page in chain(skill.rglob("*.md"), shared.rglob("*.md")):
         for link in re.findall(r"\]\(([^)]+)\)", page.read_text(encoding="utf-8")):
             if link.startswith(("https://", "http://", "#")):
                 continue
             path = (page.parent / link.split("#")[0]).resolve()
             require((path.is_relative_to(skill.resolve()) or
-                     path.is_relative_to((ROOT / "skills/_knowledge").resolve())) and path.is_file(),
+                     path.is_relative_to(shared.resolve())) and path.is_file(),
                     f"{page.name} - invalid local link {link}")
     samples = load(directory / "calibration.json")
     expected = set()

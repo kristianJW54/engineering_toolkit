@@ -42,7 +42,12 @@ def evaluate(name, case, directory, model, judge, *, paired=False):
         work = Path(tmp)
         skills = work / ".agents/skills"
         folders = {name}
-        if paired or name in {"invariant-coach", "engineering-coach"}:
+        if name == "engineering-coach":
+            # Mirror the toolkit installer so new specialists participate in trials.
+            folders.update(p.name for p in (ROOT / "skills").iterdir()
+                           if (p / "SKILL.md").is_file())
+            folders.add("_knowledge")
+        elif paired or name == "invariant-coach":
             folders.update({"invariant-coach", "tdd-coach", "_knowledge"})
         for folder in folders:
             source = ROOT / "skills" / folder

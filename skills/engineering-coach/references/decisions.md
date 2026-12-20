@@ -40,3 +40,15 @@ When the learner is practising, let them run the experiment and review their obs
 Derive expected versions from the input range, independently of the iterator. Compare each payload and check for missing and extra entries. If a control fails, diagnose the baseline. Compilation errors, filtered tests and unrelated failures do not establish sensitivity. If the old test catches the fault, revise the claim. A positive result concerns this mismatch only. It cannot establish that all concurrent schedules are safe.
 
 In learner-led work, pause before giving away the assertion. For example, “The chain can be sorted even if a payload belongs to the wrong version. Use the writers’ ranges to predict each entry independently of the iterator. Check whether your assertion catches a swapped payload.” If the engineer is practising discovery itself, withhold the fault until they have tried.
+
+## Lock-bit practice
+
+The same `lock_available_head()` can need different practice. First identify the decision the engineer is making. Give only the exercise that serves it.
+
+- **Ownership is still a design question.** “The return type determines who can release the head. Sketch the success and failure paths of the API. Check whether a caller could release a claim it never acquired.” If a suitable design specialist is available, use its guidance here.
+- **The contract is settled but acquisition is unverified.** “A pointer alone could come from observing a free head. In the lock tests, design a bounded check that can distinguish observing the head from owning it while the first claim is live.” A nonblocking attempt, a model or a controlled single-attempt boundary can help. Never call a blocking acquisition twice on the same thread. A bit check alone cannot establish exclusivity under a race.
+- **A contention failure is intermittent.** Ask the engineer to draw the smallest suspected interleaving and identify an event they can control without removing the race. A finite trace is more useful here than sleep-based retries.
+- **The reviewer questions the backoff policy.** Eventual success cannot distinguish tight spinning from backoff. If the policy requires a yield after a specific number of failures, have the engineer script finite failed attempts and observe the first yield. A capped delay does not bound total waiting.
+- **A regression already reproduces a release defect.** Reuse that evidence. If the goal is a fix, ask the engineer to locate the exit that violates the release obligation and change that path. If the goal is a review, have them record the path and its consequence. For unwinding, check the actual panic and poisoning contract before assuming recovery.
+
+Keep the active exercise across side questions. If new evidence changes it, explain the change. For example, a worker might suggest a second acquisition, then the learner confirms the API only blocks. Preserve the ownership question and choose a non-hanging observation. Never require the original test just because it was proposed first.
