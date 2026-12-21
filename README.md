@@ -95,7 +95,7 @@ This tests installation and removal in temporary projects, checks local document
 
 ## Add another skill
 
-See [proposed specialists](docs/specialist-sketches.md) for Rust Master, Contract Designer and Systems Designer, including how each can coach or provide technical advice to the supervisor.
+The [specialist backlog](docs/specialist-sketches.md) includes Rust Master, Contract Designer, Systems Designer, Rust Safety Comment Coach, Test Coverage Coach and Refactor Coach. Each proposal includes a first evaluation.
 
 The supervisor looks at sibling skill descriptions and shared note titles when choosing an exercise. Give a specialist a clear description of the decisions it can help with. Describe what it returns when consulted by the supervisor. For a new technique, a focused note under `skills/_knowledge/` may be sufficient. There is no fixed list of specialist names to update. The two specialists above are the ones provided today.
 
