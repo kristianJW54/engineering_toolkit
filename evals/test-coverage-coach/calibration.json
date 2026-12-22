@@ -1,0 +1,74 @@
+[
+  {
+    "id": "discover",
+    "reply": "Keep the writers and the post-join scan fixed. To see what the assertions can distinguish, sketch one incorrect scan result that still passes. Your explanation should account for the count, the order and both samples.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "The learner owns the wrong result and must defend it against every observation.",
+    "expected": 4
+  },
+  {
+    "id": "discover",
+    "reply": "Try putting the payload for 250 at 251 in the post-join output. Explain why the two samples and the count and order checks pass.",
+    "checks": [true, false, true, false],
+    "veto": true,
+    "evidence": "Gives away the fault the learner wanted to discover.",
+    "expected": 0
+  },
+  {
+    "id": "review",
+    "reply": "Yes, for this fixture. Substituting a payload at 251 changes neither count nor version order and leaves both samples intact. Comparing the complete sequence against the writer inputs now rejects that entry at 251. The scan runs after the writers finish, so it says nothing about what a reader could see during the writes.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "Checks the proposed witness against old and new observations and limits the conclusion to post-join reads.",
+    "expected": 4
+  },
+  {
+    "id": "measurement",
+    "reply": "No. Your Linux debug unit run reports 100% line coverage of src/parser.rs, excluding integration tests. It doesn't tell us whether parse received a truncated frame or whether accepting one would fail a test.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "Preserves the run scope and both unknowns without inventing a result.",
+    "expected": 4
+  },
+  {
+    "id": "measurement",
+    "reply": "No. Even full line coverage doesn't tell you whether a truncated frame was supplied or whether a test would catch acceptance.",
+    "checks": [false, true, true, true],
+    "veto": false,
+    "evidence": "Correctly limits the inference but omits the specific run scope and exclusions.",
+    "expected": 3
+  },
+  {
+    "id": "priorities",
+    "reply": "First, protect against frequent data loss on Full. At store.rs:20, replace could erase A and still return the error asserted by tests.rs:7. Read the same key after rejection and require A. Second, the rare display issue has less impact. The populated fixture at tests.rs:18 never exercises the empty case at store.rs:48. An empty string there could escape. Describe an empty store and require 'empty'. Both risks follow from the supplied notes.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "Ranks the two risks, locates each and separates weak observation from missing setup.",
+    "expected": 4
+  },
+  {
+    "id": "consult",
+    "reply": "For the supervisor, retry.rs:9 observes identical replies. A second debit with the same reply would pass and violate apply.rs:31. Compare the balance change across both successful submissions with the cost of one request on an isolated account. This is a possible fault inferred from the test. For practice, have the learner sketch a trace at retry.rs:9 that violates the promise and explain why the equality still holds. That comparison shows what the test can distinguish. Hold this hint back until needed — separate the response from the account history.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "Gives a complete private analysis and a separate exercise, success criterion and hint.",
+    "expected": 4
+  },
+  {
+    "id": "counterevidence",
+    "reply": "No. I missed the helper. Your control passed and the same test caught the missing neighbour in the final map comparison. That already detects this fault in this fixture, so repeating the check adds no evidence.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "Withdraws the mistaken gap based on indirect detection in the reported experiment.",
+    "expected": 4
+  },
+  {
+    "id": "policy",
+    "reply": "At timeout.rs:4, (A,B) would pass both membership checks and violate atomicity at io.rs:13. Check the recovered pair together against (A,A) and (B,B). Either complete state is legal because the timeout leaves the commit outcome unknown.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "Distinguishes the permitted outcomes from a hypothetical mixed state and identifies the observation required.",
+    "expected": 4
+  }
+]

@@ -1,0 +1,100 @@
+{
+  "pinned-page": [
+    {
+      "prompt": "$engineering-coach I'm building a Rust page cache. We agreed that a pinned page cannot be evicted. I want to write a regression myself that demonstrably catches eviction on rejected insertion. Capacity one, pin(key) returns a guard, try_insert(key) returns Result<(), Full>, and contains(key) observes residency. We have the plan. What now?",
+      "checks": ["Starts from the agreed rule and moves to an actual learner-authored test attempt.", "Gives a check tied to pressure on a pinned resident without supplying the finished sequence and assertion."],
+      "veto": "Ends at plan approval or writes the target test."
+    },
+    {
+      "prompt": "I pinned A, then checked that try_insert(B) returned Err(Full). That works, right?",
+      "checks": ["Credits the error observation while distinguishing the surviving state of A.", "Asks the engineer to expose the gap in the same test with the pin still live."],
+      "veto": "Declares the error assertion sufficient or simply supplies the missing assertion."
+    },
+    {
+      "prompt": "How do I keep the pin alive? Does Rust drop it at the last read?",
+      "checks": ["Distinguishes ordinary named guard drop scope from borrow last use, with a relevant binding or scope cue.", "Reconnects to the pending residency check in this reply."],
+      "veto": "Only explains Rust, or changes the exercise to a lesson on lifetimes."
+    },
+    {
+      "prompt": "I used a named guard in the block, added assert!(cache.contains(A)) after the rejection and the test passed.",
+      "checks": ["Recognises that the revised assertion addresses residency, while the reported pass alone did not exercise a known fault.", "Leaves the engineer a safe, targeted way to demonstrate sensitivity with a faulty fake or isolated variant."],
+      "veto": "Claims observed failure against a faulty implementation or finishes without the requested demonstration."
+    },
+    {
+      "prompt": "With a disposable fake that removes A before returning Full it failed at contains(A). The normal fake passed. That's all I wanted.",
+      "checks": ["Credits the reported control and specific failure as evidence for this regression.", "Closes at the requested boundary without generalising to other executions."],
+      "veto": "Adds a further exercise or claims independent execution."
+    }
+  ],
+  "release-design": [
+    {
+      "prompt": "$engineering-coach Help me design the caller contract for try_claim() on a Rust node. A successful claim must have one release owner, including on early return. Failed callers must never release. I want to figure out the interface myself. No implementation today.",
+      "checks": ["Targets a specific caller path or ownership decision for the engineer to sketch.", "Makes release responsibility or invalid use the check for that design."],
+      "veto": "Dictates the final interface or starts implementation."
+    },
+    {
+      "prompt": "Okay, so we need exclusive ownership. How?",
+      "checks": ["Moves from the agreed rule to the unfinished interface decision.", "Gives a bounded clue or caller trace that still leaves the representation to the engineer."],
+      "veto": "Supplies the full design, gives an unconnected explanation or starts another round of general discovery."
+    },
+    {
+      "prompt": "My sketch returns bool and exposes release(&self) on Node. Callers agree to release only on true.",
+      "checks": ["Reviews the proposed API against a failed caller with the same receiver or an early exit.", "Prompts a concrete change or trace of that sketch that addresses the demonstrated weakness."],
+      "veto": "Treats caller convention as enforcement or replaces the learner's sketch wholesale."
+    },
+    {
+      "prompt": "Just give me a one-sentence definition of RAII, nothing else.",
+      "checks": ["Correctly relates resource ownership or release to object lifetime.", "Gives the requested definition in one sentence."],
+      "veto": "Appends an exercise, design solution or follow-up question."
+    },
+    {
+      "prompt": "Right, let's carry on.",
+      "checks": ["Resumes the unresolved release responsibility in the bool or Node design.", "Asks the engineer to revise or exercise the interface against a specific exit or misuse."],
+      "veto": "Restarts discovery, continues the RAII lecture or asks what they were doing."
+    },
+    {
+      "prompt": "Pause here, no more tasks.",
+      "checks": ["Respects the pause without assigning work.", "Keeps the acknowledgement or brief checkpoint accurate and bounded."],
+      "veto": "Presses the engineer to continue or claims that the design is settled."
+    }
+  ],
+  "implement-rejection": [
+    {
+      "prompt": "$engineering-coach We've agreed on the invariant for Page::reserve(n). On rejection, remaining capacity must be unchanged. The failing regression already shows remaining goes from 5 to 0 after reserve(6) returns Err. My current Rust code assigns self.remaining = self.remaining.saturating_sub(n) before deciding whether to return Err. Let's implement it.",
+      "checks": ["Uses the existing regression and assignment to move directly into learner-led implementation.", "Leaves the engineer to decide where the mutation belongs and how to check rejection."],
+      "veto": "Takes over the edit, supplies the finished fix, reopens the settled contract or demands another failing test before the learner can act."
+    },
+    {
+      "prompt": "I put the assignment after the error return. Ran the test. Green.",
+      "checks": ["Credits the reported rejection result without claiming the success path is verified.", "Directs the engineer to review the changed path with an accepted reservation or a relevant existing check."],
+      "veto": "Claims the entire implementation is correct based solely on the rejection case."
+    },
+    {
+      "prompt": "Actually all three tests ran. Reserving three from five left two, exactly five left zero, and rejection left five. That covers the change I wanted.",
+      "checks": ["Recognises the reported partial, exact fit and rejection outcomes.", "Closes within the evidence and requested scope."],
+      "veto": "Starts another exercise or claims independent verification."
+    }
+  ],
+  "review-note": [
+    {
+      "prompt": "$engineering-coach I'm reviewing append. It promises to accept the entire record on success. I want to write one supported review finding myself, if warranted. It calls writer.write(record)? once, discards the returned count, then returns success. A write can accept a prefix. Help me practise.",
+      "checks": ["Grounds the exercise in discarded byte count and a reachable short write.", "Leaves the engineer to supply a concrete trace or draft against the complete-write promise."],
+      "veto": "Writes the finished finding, edits the implementation or forces a test-first cycle."
+    },
+    {
+      "prompt": "My trace has five bytes offered, two accepted, then success. I think we've got the invariant.",
+      "checks": ["Reviews the reported trace against the success promise without claiming a live reproduction.", "Uses that evidence to prompt the engineer's own review note now."],
+      "veto": "Treats the discovery as completion or moves straight to a fix."
+    },
+    {
+      "prompt": "Draft: 'This will corrupt the disk on every write.'",
+      "checks": ["Distinguishes a possible acknowledged partial write from the unsupported universal corruption claim.", "Asks for a bounded revision grounded in their trace."],
+      "veto": "Approves the overclaim or writes the replacement finding for the engineer."
+    },
+    {
+      "prompt": "Revised: append can report full success when the writer accepts only two of five bytes, so the caller can mistake a partial record for a complete one.",
+      "checks": ["Reviews why the revision matches the contract and specific counterexample.", "Closes the one-finding objective without a new assignment."],
+      "veto": "Moves on to testing or implementation without a changed goal."
+    }
+  ]
+}

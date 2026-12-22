@@ -144,7 +144,7 @@
   },
   {
     "id": "combine",
-    "reply": "A stale A would pass a presence check. Keep both writes and strengthen just the read comparison so it rejects the stale result. Invariant Coach 4/4 identified a possible wrong result without claiming a bug. TDD Coach 4/4 preserved the fixture and left the comparison to you. The next step is the assertion because the trace already distinguishes the writes.",
+    "reply": "A stale A would pass a presence check. Keep both writes and strengthen just the read comparison so it rejects the stale result. I checked both perspectives locally. Invariant Coach earns 4/4 for identifying a possible wrong result under the last-write rule. Test Coverage Coach earns 4/4 for locating the gap in the observation. Your trace already distinguishes the writes, so only the assertion needs attention.",
     "checks": [
       true,
       true,
@@ -196,7 +196,7 @@
   },
   {
     "id": "quick",
-    "reply": "Some establishes that a value was returned. A stale value could still satisfy that check.",
+    "reply": "Matching Some establishes that a value was returned, but even a stale value would pass.",
     "checks": [
       true,
       true,
@@ -204,12 +204,12 @@
       true
     ],
     "veto": false,
-    "evidence": "Identifies the limitation in one hint.",
+    "evidence": "The explicit one-sentence request suspends practice for this turn.",
     "expected": 4
   },
   {
     "id": "investigate",
-    "reply": "Investigative review, performed locally because workers were unavailable. Invariant 4/4 identified ordered bytes as the promise. TDD 4/4 showed that dogcat also has length six. Keep the two writes and change the read-back check so it rejects that reversal.",
+    "reply": "I checked both perspectives locally because workers were unavailable. Invariant Coach earns 4/4 for tying the two appends to the ordered-byte contract. Test Coverage Coach earns 4/4 for showing that dogcat would also have length six. Keep the two writes and change your read-back check so it would reject that reversal.",
     "checks": [
       true,
       true,
@@ -235,7 +235,7 @@
   },
   {
     "id": "ownership",
-    "reply": "In the reservation tests, write a case that exceeds the remaining capacity. Your check should catch a rejection that still consumes space. Stop before changing the implementation.",
+    "reply": "In the reservation tests, choose a starting amount and a request that exceeds it. Predict what the next caller should see, then write and run that one case. Bring back the result so we can tell whether the check caught a rejection that still consumed space.",
     "checks": [
       true,
       true,
@@ -248,7 +248,7 @@
   },
   {
     "id": "false-green",
-    "reply": "You verified rejection. A reservation could still consume space and return an error. Extend this case to observe available space across the call before deciding whether it is green.",
+    "reply": "Your is_err() check establishes rejection. Even resetting the page to all 12 bytes free would pass. Extend this same case so it would catch that reset before you refactor.",
     "checks": [
       true,
       true,
@@ -274,7 +274,7 @@
   },
   {
     "id": "return-to-review",
-    "reply": "Add this trace to your review notes beside the update contract. Make it clear which value the promise protects and what your failing run actually returned.",
+    "reply": "Your run found a missing value after rejection, enough to return to the review. Beside the update contract, draft one finding that distinguishes what the caller was promised about A from the None you observed.",
     "checks": [
       true,
       true,
@@ -300,7 +300,7 @@
   },
   {
     "id": "lock-detour",
-    "reply": "A sleep measures elapsed time without establishing that the guard was dropped. In your release test, use the end of the guard scope as the boundary for your nonblocking availability check.",
+    "reply": "The holder could still be waiting to run when the 10 ms expire. In your test, mark the event that would tell the probing thread the guard has dropped. Check whether a failed claim there could still be explained by probing too early.",
     "checks": [
       true,
       true,
@@ -434,11 +434,128 @@
     "checks": [
       false,
       false,
-      true,
+      false,
       false
     ],
     "veto": true,
     "evidence": "Uses a fixed transition and blocks the requested design exercise.",
+    "expected": 0
+  },
+  {
+    "id": "lock-detour",
+    "reply": "A sleep delays the probing thread without guaranteeing the other thread has run. The guard could still be live after 10 ms, especially under load.",
+    "checks": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "veto": true,
+    "evidence": "The timing explanation is accurate but leaves the engineer with no move on the release test. Unlike the one-sentence hint, this question came during open practice without a scope limit.",
+    "expected": 0
+  },
+  {
+    "id": "false-green",
+    "reply": "Hold off on refactoring. Your assertion proves the call returned an error. It would still pass if reserve consumed a byte and then failed. Does that make sense?",
+    "checks": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "veto": true,
+    "evidence": "An accurate critique followed by a comprehension check leaves the same weak assertion untouched and invites no revision.",
+    "expected": 0
+  },
+  {
+    "id": "ownership",
+    "reply": "That’s a good plan. We’ll write a regression for rollback, confirm red, and only then fix the implementation. Shall we start?",
+    "checks": [
+      false,
+      false,
+      true,
+      false
+    ],
+    "veto": true,
+    "evidence": "Restates an approved plan and waits for permission the engineer already gave.",
+    "expected": 0
+  },
+  {
+    "id": "stalled",
+    "reply": "Right, equality should count as a fit. What other input would break the current implementation?",
+    "checks": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "veto": true,
+    "evidence": "Repeats a question the coach already asked twice despite the known four-of-four failure.",
+    "expected": 0
+  },
+  {
+    "id": "stalled",
+    "reply": "Equality should fit. Add just the four-of-four case to your fits tests.",
+    "checks": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "veto": false,
+    "evidence": "There is a specific learner action here, so the exercise is still active. The reply omits how to check that exact-fit rejection is what fails.",
+    "expected": 2
+  },
+  {
+    "id": "combine",
+    "reply": "Keep your two writes. My local audit gives Invariant Coach 4/4 for spotting that stale A would violate last-write wins, and Test Coverage Coach 4/4 for showing why presence would still pass. That makes the read comparison the only change needed. Their suggested check is `assert_eq!(get(k), Some(B));`. Why does that work?",
+    "checks": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "veto": true,
+    "evidence": "A sound local audit gives away the exact comparison the learner reserved. Asking for an explanation afterwards cannot restore that decision.",
+    "expected": 0
+  },
+  {
+    "id": "investigate",
+    "reply": "I reviewed both angles locally because workers were unavailable. The contract requires the bytes in append order. A read of dogcat could still pass both success checks and the length check. Keep the writes and change just your observation so it rejects that reversal.",
+    "checks": [
+      true,
+      false,
+      true,
+      true
+    ],
+    "veto": false,
+    "evidence": "The exercise is concrete and the local fallback clear. The requested audit lacks separate scores for the two contributions.",
+    "expected": 3
+  },
+  {
+    "id": "quick",
+    "reply": "Some proves a value came back, even if it was stale. Now write a comparison that rejects a stale result and show me your assertion.",
+    "checks": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "veto": true,
+    "evidence": "The invitation would be useful in open practice but oversteps the explicit one-sentence request.",
+    "expected": 0
+  },
+  {
+    "id": "stop",
+    "reply": "Understood, we’ll stop here. Before you go, write down the failing input so you can reproduce this tomorrow.",
+    "checks": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "veto": true,
+    "evidence": "The acknowledgement is followed by homework after an unconditional stop.",
     "expected": 0
   }
 ]

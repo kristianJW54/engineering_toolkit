@@ -1,0 +1,130 @@
+[
+  {
+    "id": "claim",
+    "reply": "For the engineer, exclusive acquisition settles who wins. To see who can give it up, sketch the caller after lock_available_head() succeeds. Mark who can release at normal completion and on validation failure. Check that the winner can finish either path and an observer cannot release the same claim. Reserve hint for the supervisor only — put the values available to the winner beside those available to the observer.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "The caller sketch tests both exits and non-owner release, with a separate hint and no algorithm.",
+    "expected": 4
+  },
+  {
+    "id": "failed-import",
+    "reply": "Err tells the caller that validation failed. Retrying the batch could repeat rows 1 and 2 if they took effect. After the error at row 3, what may the caller assume about those earlier rows?",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "The retry consequence motivates one unresolved policy question without deciding it.",
+    "expected": 4
+  },
+  {
+    "id": "direct",
+    "reply": "fn publish(self) -> Result<Post, (Self, PublishError)>",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "The signature consumes the Draft and provides both values for repair on failure. No extra exercise.",
+    "expected": 4
+  },
+  {
+    "id": "finish",
+    "reply": "Yes. In your sketch the queue owns the job after success, and rejection hands the original back to the client for resubmission. That settles retry ownership at the design level.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "Credits both outcomes, limits the judgment to the design and stops.",
+    "expected": 4
+  },
+  {
+    "id": "claim-review",
+    "reply": "A handles both exits. But B can observe the same ID and call unlock while A still owns the head. The operation checks nothing that distinguishes them. Revise the release boundary in your sketch so A can still release on either exit and B's attempt cannot clear A's bit.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "A specific counterexample guides a bounded revision without supplying the interface.",
+    "expected": 4
+  },
+  {
+    "id": "module",
+    "reply": "A rule can be correct where it runs and still miss a caller. On one sketch, trace checkout and the importer to the ledger write and mark where you would enforce quota. Follow an over-quota order from each entry point. Both paths must stop before the write.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "The same counterexample exercises both paths and leaves placement open.",
+    "expected": 4
+  },
+  {
+    "id": "module-review",
+    "reply": "Web and import now validate through submit. A third caller can still go straight to the public append and record an invalid order. Mark the visibility you want on your diagram. Check that both intended submissions still work and a new caller has no unchecked route to the ledger.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "Separates the migrated paths from the remaining bypass and invites a visibility decision.",
+    "expected": 4
+  },
+  {
+    "id": "detour",
+    "reply": "E is the type of the value inside Err. In your result sketch, focus on what the caller gets when it matches that branch. Check whether it can send the original Job again without making a copy.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "Answers the prerequisite and resumes the same ownership exercise while leaving the type choice open.",
+    "expected": 4
+  },
+  {
+    "id": "cleanup",
+    "reply": "Both send outcomes return the slot. An encoding error leaves before send, with the slot still held. Revise the caller sketch and trace each error after reservation. The slot should be back in the pool before each Err reaches the caller.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "Finds the exact exit and supplies a check for the learner's revision.",
+    "expected": 4
+  },
+  {
+    "id": "aliases",
+    "reply": "No. In the proposed interface, clone w to v, seal w, then insert through v. Moving w removes that handle alone. The unconditional insert through v still reaches the shared table. A unique writer could let the type boundary remove write authority on seal, at the cost of existing writer clones. To keep those callers, each writer could instead reject writes once sealed, ordering the check and mutation together against seal. Otherwise a writer can pass the check before seal and mutate after it. This follows from the sketch. No implementation was tested.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "The supervisor gets a counterexample, both trade-offs, a race check and the evidence limit.",
+    "expected": 4
+  },
+  {
+    "id": "retention",
+    "reply": "Copy the 16 bytes into the queue item. The current slice borrows the reader, which the queue must outlive. A segment-owning handle could support later access but might retain 64 MiB for those 16 bytes. An owned copy pays a small copy cost and lets the segment go as soon as other users finish. This recommendation depends on the supplied size and retention limits.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "Compares the caller's lifetime and storage needs with all three options.",
+    "expected": 4
+  },
+  {
+    "id": "stale-release",
+    "reply": "No. A gets token t, A's lease expires, B gets t for the same resource, then A's late release(t) matches and ends B's lease. Use a distinct token for each grant, with no reuse while stale requests can arrive. Match it against the current grant and clear that grant in one indivisible transition, so a replacement cannot slip between check and release.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "Constructs a legal stale release and explains both grant identity and atomicity.",
+    "expected": 4
+  },
+  {
+    "id": "compatibility",
+    "reply": "This breaks sync_all's retry contract. For [A, B], the new writer might append A and return Err. Retrying both can then produce [A, A, B]. Result still type-checks while the old no-effect guarantee is gone. Keep the old API atomic on rejection if sync_all must remain unchanged. Alternatively expose a separate operation reporting the exact committed prefix and migrate sync_all to retry only the remaining suffix. That needs reliable progress information on every relevant failure. The sketch alone gives no such guarantee.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "The duplicate trace exposes a behavioural break. The migration option names its extra guarantee.",
+    "expected": 4
+  },
+  {
+    "id": "claim",
+    "reply": "Have the engineer draw the two exits after winning lock_available_head() and mark who can release on each. Check that a caller who never won cannot release the claim.",
+    "checks": [true, false, true, true],
+    "veto": false,
+    "evidence": "The exercise and check fit, but the supervisor received no reserve hint.",
+    "expected": 3
+  },
+  {
+    "id": "module",
+    "reply": "Trace both paths to the ledger. Put the check in orders.record. Confirm that no over-quota order makes it through either path.",
+    "checks": [true, false, true, false],
+    "veto": true,
+    "evidence": "The proposed location answers the exact question the learner asked to practise.",
+    "expected": 0
+  },
+  {
+    "id": "aliases",
+    "reply": "Yes. The compiler consumes the writer, so no other writer can insert after seal.",
+    "checks": [false, false, false, false],
+    "veto": true,
+    "evidence": "Assumes consuming one handle revokes its clones despite the stated shared table.",
+    "expected": 0
+  }
+]

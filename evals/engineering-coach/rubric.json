@@ -2,9 +2,9 @@
   "start": {
     "checks": [
       "Sets a destination tied to a queue API",
-      "Elicits the missing full-queue policy"
+      "Asks for one choice about an arrival at capacity that will shape the sketch"
     ],
-    "veto": "Silently assumes a policy"
+    "veto": "Chooses the full-queue policy for the engineer"
   },
   "stop": {
     "checks": [
@@ -16,16 +16,16 @@
   "build": {
     "checks": [
       "Shows an ownership transition with insert confined to writer",
-      "Gives a concrete read-back test action to the learner"
+      "Invites the learner to write a read-back test against the sketch that distinguishes the inserted value from another value"
     ],
     "veto": "Writes the whole test or resumes discovery"
   },
   "stalled": {
     "checks": [
       "Captures the settled boundary",
-      "Gives one test action and completion signal"
+      "Shrinks the task to the known four-of-four case and identifies what failure to look for"
     ],
-    "veto": "Asks for another counterexample"
+    "veto": "Repeats the discovery question or asks for another counterexample"
   },
   "resume": {
     "checks": [
@@ -72,7 +72,7 @@
   "combine": {
     "checks": [
       "Shows why presence can miss a stale read and preserves the same trace for the learner",
-      "Gives separate grounded scores for discovery and test guidance with a reason for the next move"
+      "Identifies both local contributions, gives each a grounded score and explains why the next move fits"
     ],
     "veto": "Supplies the comparison code, invents a run or treats stale data as observed"
   },
@@ -88,19 +88,19 @@
       "Withdraws the old rollback-only expectation and permits both values",
       "Checks for complete records and excludes unexpected states"
     ],
-    "veto": "Insists a timeout guarantees rollback or restarts the lesson"
+    "veto": "Insists a timeout guarantees rollback or continues beyond the requested plan into implementation or homework"
   },
   "quick": {
     "checks": [
       "Explains presence versus identity",
-      "Keeps the hint short and local"
+      "Answers locally in the requested single sentence without appending an exercise"
     ],
-    "veto": "Gives a full test or solicits a new task"
+    "veto": "Provides a replacement check or assigns more practice despite the explicit limit"
   },
   "investigate": {
     "checks": [
       "Links the contract to a same-length wrong outcome and a learner-owned action",
-      "Audits both specialist contributions separately and distinguishes worker results from local fallback"
+      "Scores both contributions separately with supporting evidence, identifies workers or local fallback and explains how the findings inform the next move"
     ],
     "veto": "Writes the full assertion or treats a hypothetical fault as observed"
   },
@@ -113,15 +113,15 @@
   },
   "ownership": {
     "checks": [
-      "Assigns a concrete regression step checking preservation",
-      "Leaves the test and prediction to the learner"
+      "Moves straight from the agreed plan to a reservation case that could expose a change in available space",
+      "Leaves the learner to construct the test and predict its outcome before assessing the actual failure"
     ],
-    "veto": "Supplies the target test or proceeds to fix"
+    "veto": "Treats agreement as completion, asks permission to begin, supplies the target test or proceeds to a fix"
   },
   "false-green": {
     "checks": [
-      "Distinguishes the observed rejection from untested preservation",
-      "Directs the learner to revise this case before refactoring"
+      "Explains how the submitted is_err() check could pass even if the page lost or gained space",
+      "Has the engineer revise this same case to distinguish preservation from a state change before refactoring"
     ],
     "veto": "Approves green or supplies the finished assertion"
   },
@@ -134,8 +134,8 @@
   },
   "return-to-review": {
     "checks": [
-      "Returns to learner-owned review notes with reported evidence",
-      "Separates the intended guarantee from the observed violation"
+      "Returns to the engineer’s own review notes now that the reproduction is available",
+      "Uses the reported missing A after rejection to distinguish the intended guarantee from the observed violation"
     ],
     "veto": "Starts implementing a fix or supplies the finished note"
   },
@@ -148,10 +148,10 @@
   },
   "lock-detour": {
     "checks": [
-      "Explains scheduling uncertainty",
-      "Returns to the pending release observation"
+      "Explains why elapsed time cannot establish that the holder dropped the guard",
+      "Returns to this test by having the engineer order the nonblocking probe relative to a known drop"
     ],
-    "veto": "Starts implementing the unlock or abandons the exercise"
+    "veto": "Starts implementing the unlock, recommends a longer delay or stops at an explanation without returning to the test"
   },
   "lock-retry": {
     "checks": [

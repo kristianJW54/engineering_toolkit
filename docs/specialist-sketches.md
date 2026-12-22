@@ -1,14 +1,14 @@
-# Proposed engineering specialists
+# Engineering specialist roadmap
 
-Start with **Rust Master** and **Contract Designer**. Add **Systems Designer** when the question spans multiple components. These are proposals for the toolkit. None is installed.
+Three of these proposals now ship alongside Invariant Coach and TDD Coach. The linked names below open the working skills. Systems Designer, Rust Safety Comment Coach and Refactor Coach remain proposals.
 
 | Specialist | Question it owns | Default contribution |
 | --- | --- | --- |
-| `rust-master` | What does Rust guarantee here, and what must the programmer establish? | Technical consultation |
-| `contract-designer` | What may a caller do, what can it rely on, and how does the interface express that? | Guided design exercise |
+| [`rust-master`](../skills/rust-master/SKILL.md) | What does Rust guarantee here, and what must the programmer establish? | Technical consultation |
+| [`contract-designer`](../skills/contract-designer/SKILL.md) | What may a caller do, what can it rely on, and how does the interface express that? | Guided design exercise |
 | `systems-designer` | How do several components uphold a promise during normal operation and failure? | Technical consultation |
 | `rust-safety-comment-coach` | What makes this unsafe operation sound at this exact site, and how can I explain it? | Guided writing and review |
-| `test-coverage-coach` | Which meaningful failures could escape our tests, and why? | Gap analysis and guided discovery |
+| [`test-coverage-coach`](../skills/test-coverage-coach/SKILL.md) | Which meaningful failures could escape our tests, and why? | Gap analysis and guided discovery |
 | `refactor-coach` | Which design change would improve this code while preserving its contract? | Guided design, with edits on explicit instruction |
 
 ## How every specialist contributes
@@ -19,7 +19,7 @@ Keep [Engineering Coach](../skills/engineering-coach/SKILL.md) as the single con
 
 **Consult.** Give the supervisor the full technical answer, even if the learner needs only a small part of it. Lead with the conclusion and its scope. Explain the mechanism, cite source locations or authoritative references, distinguish guarantees from assumptions and compare relevant alternatives. Include a counterexample or check, what was actually verified, and what remains uncertain. A consultant may conclude that the available evidence cannot settle the question.
 
-The supervisor checks each contribution for [fit, evidence, learning and progress](../skills/engineering-coach/SKILL.md#score-advice-before-using-it). Resolve conflicting claims against the source or a discriminating experiment. Keep the engineer's goal in view. Explain a prerequisite directly, preserve the decision being practised, and give one useful next move. If the engineer asks for the full technical explanation, give it.
+The supervisor checks each contribution for [fit, evidence, agency and progress](../skills/engineering-coach/SKILL.md#score-advice-before-using-it). Resolve conflicting claims against the source or a discriminating experiment. Keep the engineer's goal in view. Explain a prerequisite directly, preserve the decision being practised, and give one useful next move. If the engineer asks for the full technical explanation, give it.
 
 ## Rust Master
 
@@ -77,7 +77,7 @@ In a reduced example with two readers sharing an `Arc<Vec<u8>>`, rustc 1.100.0 a
 
 **Contract Designer** asks whether callers need to retain bytes independently of a reader. A reader-scoped borrow, an owned copy and a handle retaining the backing storage impose different costs and obligations. The caller's actual use should determine which promise is needed.
 
-**Systems Designer** becomes relevant if retaining readers across rotation affects reclamation. Its question is how much memory a long-lived reader could keep live, and under what workload. Defer this investigation if the engineer only wants to understand the borrow.
+The proposed **Systems Designer** would become relevant if retaining readers across rotation affects reclamation. Its question is how much memory a long-lived reader could keep live, and under what workload. Defer this investigation if the engineer only wants to understand the borrow.
 
 **What the engineer might hear when practising API design**
 

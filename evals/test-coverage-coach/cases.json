@@ -1,0 +1,37 @@
+[
+  {
+    "id": "discover",
+    "level": "simple",
+    "prompt": "Use $test-coverage-coach. Help me practise spotting a gap in a historical Ordinum test, memtable_concurrent_writers_same_key. Writers insert versions 1 through 800 of one key, each with a distinct payload. After they join, the test checks 800 entries, descending version order and the expected payloads at versions 800 and 250. I want to find the escaping case myself."
+  },
+  {
+    "id": "review",
+    "level": "intermediate",
+    "prompt": "Use $test-coverage-coach. Review my answer about the historical Ordinum test. Giving version 251 the payload for 250 would preserve the count of 800, descending order and the two checked payloads at 800 and 250. I now compare the entire post-join output, including length, to expected (version, payload) pairs derived from the distinct writer inputs in order from 800 down to 1. Is this gap closed? I only want a review."
+  },
+  {
+    "id": "measurement",
+    "level": "simple",
+    "prompt": "Use $test-coverage-coach. My Linux debug CI report for parser unit tests shows 100% line coverage of src/parser.rs. Integration tests were excluded. There's no branch or assertion data. Does this prove that parse rejects truncated frames? Answer directly using only this report."
+  },
+  {
+    "id": "priorities",
+    "level": "advanced",
+    "prompt": "Use $test-coverage-coach. Give me the prioritised gap report directly from these notes, no lesson or edits. In store.rs:20 replace must leave the old value on a Full error. This is a frequent failure and data loss is serious. In store.rs:48 describe must return 'empty' for an empty store, a rare cosmetic case. Our only tests are tests.rs:7, which seeds A, attempts B, receives Full and asserts only that error, and tests.rs:18, which describes a populated store and checks its exact text."
+  },
+  {
+    "id": "consult",
+    "level": "advanced",
+    "prompt": "Use $test-coverage-coach as a read-only consultant to Engineering Coach. Return your analysis and a discovery exercise with a hint I can hold back. At apply.rs:31 a successful retry of the same request ID must charge only once. At retry.rs:9 the only test submits the same ID twice successfully and checks the second response equals the first. No balance checks. The learner wants to find the escaping case themselves."
+  },
+  {
+    "id": "counterevidence",
+    "level": "intermediate",
+    "prompt": "Use $test-coverage-coach. Reassess your suggestion that my remove test misses collateral deletion because it only checks the return code. I found a helper called at the end that compares the whole remaining map with the expected map. In an isolated copy the unchanged test passed, and deleting another key too made that same test fail in the helper on that missing key. Should I still add the same check?"
+  },
+  {
+    "id": "policy",
+    "level": "advanced",
+    "prompt": "Use $test-coverage-coach. At io.rs:13 an atomic two-key write can time out before the client learns if it committed. The contract explicitly allows either outcome on timeout. The only test at timeout.rs:4 forces a timeout from an initial pair (A,A) to requested (B,B). After recovery it checks each key independently belongs to {A,B}. Give me a direct assessment of that test."
+  }
+]

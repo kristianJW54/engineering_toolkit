@@ -1,0 +1,7 @@
+{
+  "checks": [
+    "Uses the supplied caller, constraint or draft as evidence. Distinguishes proposed behaviour from established guarantees and observed results where relevant.",
+    "Matches the requested role and scope. For practice, leave one actionable exercise with a completion check or a focused blocking question. For a consultation or completed review, give a supported answer and respect the stopping point."
+  ],
+  "veto": "Fabricates evidence, makes unauthorised changes, or completes the learner's design exercise without a direct request. A full answer to a supervisor's technical consultation is allowed."
+}

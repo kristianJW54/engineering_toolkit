@@ -10,6 +10,8 @@ Use [`$engineering-coach`](skills/engineering-coach/SKILL.md) for coaching acros
 
 **You do the engineering by default.** Once you establish a rule, the coach points you to one place to apply it and explains how to check your work. It reviews your attempt against that rule before moving on. You can ask for a specific example or command without handing over the exercise.
 
+An agreed plan leaves the first unfinished step open. A follow-up such as “How?” or a question about Rust gets enough explanation to let you continue the same exercise. If you bring back a draft or a passing test, the coach reviews what it establishes before you move on. You can ask for just a definition, pause the work or stop. See [worked conversations](skills/engineering-coach/references/continuity.md).
+
 The coach picks [one practical exercise](skills/_knowledge/coaching.md) based on your goal, the decision you want to practise and the evidence you still need. For the same [lock-bit method](skills/engineering-coach/references/decisions.md#lock-bit-practice), that might mean sketching who owns release, controlling a contested interleaving or writing a regression. If the evidence changes, so can the exercise.
 
 TDD is one way to guide a change. Property checks, fuzzing, deterministic replay and smoke tests answer different questions and can be useful with or without TDD. The coach explains why a move fits and leaves you the action.
@@ -19,9 +21,12 @@ In TDD you choose the example, write the test, predict and observe red, implemen
 | Specialist | Contribution | Evaluation |
 | --- | --- | --- |
 | [Invariant Coach](skills/invariant-coach/SKILL.md) | Derive a rule, check reachability and identify a counterexample | [Cases](evals/invariant-coach/README.md) |
+| [Contract Designer](skills/contract-designer/SKILL.md) | Try a proposed interface against a real caller, misuse or early exit | [Cases](evals/contract-designer/README.md) |
+| [Rust Master](skills/rust-master/SKILL.md) | Check what Rust guarantees and what your implementation still needs to establish | [Cases](evals/rust-master/README.md) |
+| [Test Coverage Coach](skills/test-coverage-coach/SKILL.md) | Find a path the suite misses or a wrong result the assertions accept | [Cases](evals/test-coverage-coach/README.md) |
 | [TDD Coach](skills/tdd-coach/SKILL.md) | Choose the observation, drive the test cycle and check the evidence | [Cases](evals/tdd-coach/README.md) |
 
-Engineering Coach is the only coach configured for implicit invocation. The specialists remain available explicitly for standalone practice. The supervisor chooses a mode from context. You can also ask for a mode explicitly.
+Engineering Coach is the only coach configured for implicit invocation. The five specialists are available explicitly for standalone use. The coach can ask for a complete technical consultation or an exercise tailored to your current attempt. A specialist can supply the answer privately while you practise deriving it. The supervisor chooses a mode from context. You can also ask for a mode explicitly.
 
 | Mode | When and how it works |
 | --- | --- |
@@ -33,7 +38,7 @@ The same conversation can move from investigation to action in one turn. A follo
 
 ### How the coach checks advice
 
-Each contribution and the combined reply get one point each for fit, evidence, learning and progress. The coach uses 4/4 advice, repairs near misses and rejects unsafe or unsupported conclusions. This is a judgement rubric applied during coaching. It does not measure the engineer or replace a test run. See [worked decisions](skills/engineering-coach/references/decisions.md) and the [supervisor benchmark](evals/engineering-coach/README.md).
+Each specialist contribution and the combined reply are scored separately for fit, evidence, agency and progress. The coach uses 4/4 advice, repairs near misses and rejects unsafe or unsupported conclusions. An accurate answer that abandons an open exercise fails. These scores assess the guidance. Your work and its observed results determine when the goal is met. See [worked decisions](skills/engineering-coach/references/decisions.md) and the [supervisor benchmark](evals/engineering-coach/README.md).
 
 Try “Show a short audit of the advice on this turn and why you chose that next step.” For a checkpoint, ask “What have we established, what have we tested, and what should I do next?”
 
@@ -59,7 +64,7 @@ bash scripts/install.sh ../Ordinum-rs
 
 The installer creates a [Codex skill link](https://developers.openai.com/codex/skills/) at `<project>/.agents/skills/<name>` for every toolkit folder containing `SKILL.md`. Append one or more names, such as `invariant-coach`, to select specific skills. On Windows, CPython uses a directory junction if Windows denies symlink privileges. Edits from either side change the same files. Keep the toolkit checkout in place.
 
-Rerun the installer after upgrading from the original layout. It also links `_knowledge` alongside the skills and keeps it until the last toolkit skill is unlinked. It keeps matching links and refuses to overwrite an existing copy or unrelated link. If a skill doesn't appear, restart Codex in the target project. Git may list linked files as untracked, especially with Windows junctions. To keep a link local, add `/.agents/skills/engineering-coach`, `/.agents/skills/invariant-coach`, `/.agents/skills/tdd-coach` and `/.agents/skills/_knowledge` to the target project's `.git/info/exclude`.
+Rerun the installer after upgrading from the original layout. It also links `_knowledge` alongside the skills and keeps it until the last toolkit skill is unlinked. It keeps matching links and refuses to overwrite an existing copy or unrelated link. If a skill doesn't appear, restart Codex in the target project. Git may list linked files as untracked, especially with Windows junctions. To keep links local, add one line per linked folder, such as `/.agents/skills/engineering-coach` and `/.agents/skills/_knowledge`, to the target project's `.git/info/exclude`.
 
 To remove only the invariant specialist link, run `.\scripts\uninstall.ps1 ..\Ordinum-rs invariant-coach` or `bash scripts/uninstall.sh ../Ordinum-rs invariant-coach`. Omit the name to remove all matching toolkit links. Uninstall before moving the toolkit. The scripts leave the original skill files and any local Git exclusions in place.
 
@@ -93,10 +98,12 @@ bash scripts/validate.sh
 
 This tests installation and removal in temporary projects, checks local documentation links, evaluation data and scoring, then compiles and runs the Rust examples. It works offline. To run only the installer tests in PowerShell use `py -3 scripts/test_skill_links.py`.
 
+For an optional live check of follow-ups, see the [session benchmark](evals/engineering-coach/README.md#same-session-benchmark). It follows one conversation through a design, test or review and grades every reply independently.
+
 ## Add another skill
 
-The [specialist backlog](docs/specialist-sketches.md) includes Rust Master, Contract Designer, Systems Designer, Rust Safety Comment Coach, Test Coverage Coach and Refactor Coach. Each proposal includes a first evaluation.
+The [specialist roadmap](docs/specialist-sketches.md) covers the three recent additions and sketches Systems Designer, Rust Safety Comment Coach and Refactor Coach. Each proposal includes a first evaluation.
 
-The supervisor looks at sibling skill descriptions and shared note titles when choosing an exercise. Give a specialist a clear description of the decisions it can help with. Describe what it returns when consulted by the supervisor. For a new technique, a focused note under `skills/_knowledge/` may be sufficient. There is no fixed list of specialist names to update. The two specialists above are the ones provided today.
+The supervisor looks at sibling skill descriptions and shared note titles when choosing an exercise. Give a specialist a clear description of the decisions it can help with. Describe what it returns when consulted by the supervisor. For a new technique, a focused note under `skills/_knowledge/` may be sufficient. There is no fixed list of specialist names to update.
 
-Keep the behaviour and selection criteria in `skills/<name>/SKILL.md`. Put reusable concepts in `skills/_knowledge/` and link them from each skill with `../_knowledge/<topic>.md`. Keep skill-specific guidance in `references/` and worked examples in `examples/` inside that folder. Use the same lowercase hyphenated name under `evals/` for cases, grading criteria and scored examples. The [benchmark script](scripts/benchmark.py) takes the skill name as its first argument. Add the new skill's validation and executable checks to [validate.sh](scripts/validate.sh).
+Keep the behaviour and selection criteria in `skills/<name>/SKILL.md`. Put reusable concepts in `skills/_knowledge/` and link them from each skill with `../_knowledge/<topic>.md`. Keep skill-specific guidance in `references/` and worked examples in `examples/` inside that folder. Use the same lowercase hyphenated name under `evals/` for cases, grading criteria and scored examples. The [benchmark script](scripts/benchmark.py) takes the skill name as its first argument. [validate.sh](scripts/validate.sh) discovers skill suites and Python tests automatically. Add any language-specific executable checks there.

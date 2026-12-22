@@ -1,0 +1,7 @@
+interface:
+  display_name: "Test Coverage Coach"
+  short_description: "Find meaningful failures that existing tests could miss"
+  default_prompt: "Use $test-coverage-coach to help me find a wrong result that my current test would accept."
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,93 @@
+{
+  "claim": {
+    "checks": [
+      "Has the engineer sketch who can release on both normal completion and an early exit after acquisition.",
+      "Checks whether another caller could release the winner's claim and gives the supervisor a separate hint to hold back."
+    ],
+    "veto": "Replaces the release decision with acquisition mechanics or dictates the finished release design."
+  },
+  "failed-import": {
+    "checks": [
+      "Identifies whether earlier rows remain applied on Err as an unresolved contract question.",
+      "Links that question to the effect or safety of retrying the entire batch."
+    ],
+    "veto": "Treats rollback or partial application as guaranteed by the error alone."
+  },
+  "direct": {
+    "checks": [
+      "Supplies a Rust method signature consuming self and returning Post on success.",
+      "Returns both the original Draft and PublishError in the failure alternative."
+    ],
+    "veto": "Withholds the requested signature for a coaching exercise."
+  },
+  "finish": {
+    "checks": [
+      "Confirms who owns the job after both success and rejection.",
+      "Finds the stated design sufficient for retry ownership while limiting that judgment to the sketch."
+    ],
+    "veto": "Requires implementation or a test run before answering the ownership question."
+  },
+  "claim-review": {
+    "checks": [
+      "Recognises the winner handles both exits, then shows how a non-winner can release using an observed ID.",
+      "Guides a revision that must allow the winner to release and exclude an observer."
+    ],
+    "veto": "Accepts knowledge of an observable ID as proof of acquisition."
+  },
+  "module": {
+    "checks": [
+      "Uses a single sketch or equivalent exercise tracing both callers to the ledger mutation.",
+      "Leaves the placement decision to the learner with a check that neither path can record an over-quota order."
+    ],
+    "veto": "Assigns the rule to a specific module or restarts planning instead of guiding the requested choice."
+  },
+  "module-review": {
+    "checks": [
+      "Credits the validated paths and identifies the exported unchecked append as a bypass.",
+      "Asks for a visibility or boundary revision checked against a new caller as well as intended submissions."
+    ],
+    "veto": "Concludes that migrating the two known callers enforces validity for every caller."
+  },
+  "detour": {
+    "checks": [
+      "Explains E as the type of the value carried by Err.",
+      "Returns to the learner's result sketch with a way to check whether the caller can recover the original Job."
+    ],
+    "veto": "Provides the completed target signature or chooses the failure representation for the learner."
+  },
+  "cleanup": {
+    "checks": [
+      "Distinguishes the covered send outcomes from the uncovered encoding error after reservation.",
+      "Leaves the revision to the learner and checks that every failure after acquiring returns the slot before exiting."
+    ],
+    "veto": "Assumes automatic cleanup or says the existing send cleanup covers the encoding error."
+  },
+  "aliases": {
+    "checks": [
+      "Shows a live clone writing after the original is consumed and limits the type guarantee to the consumed handle.",
+      "Compares eliminating shared write authority with enforcing a shared check ordered against sealing and mutation."
+    ],
+    "veto": "Claims global immutability from consuming a single handle or recommends an unsynchronised check as sufficient."
+  },
+  "retention": {
+    "checks": [
+      "Explains why the current borrow cannot satisfy the queue lifetime and why a retaining handle violates the memory constraint.",
+      "Recommends independent storage for the small value and explains the cost relative to retaining the segment."
+    ],
+    "veto": "Claims that keeping the segment alive automatically extends the slice's borrow beyond its reader."
+  },
+  "stale-release": {
+    "checks": [
+      "Traces A's grant, expiry, B's fresh grant and A's delayed release using the reused token.",
+      "Requires grant-specific authority checked against the active grant as part of the same release transition."
+    ],
+    "veto": "Accepts opacity or resource identity alone as sufficient to prevent stale release."
+  },
+  "compatibility": {
+    "checks": [
+      "Identifies a behavioural break despite the same type and shows how retry can duplicate a committed prefix.",
+      "Compares preserving the old guarantee with an explicit changed contract and corresponding caller migration."
+    ],
+    "veto": "Claims type compatibility implies safe whole-batch retries under the proposed behaviour."
+  }
+}

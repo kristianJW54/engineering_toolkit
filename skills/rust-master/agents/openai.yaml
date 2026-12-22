@@ -1,0 +1,7 @@
+interface:
+  display_name: "Rust Master"
+  short_description: "Explain Rust guarantees and check safety obligations"
+  default_prompt: "Use $rust-master to explain what Rust guarantees here and what my implementation still has to prove."
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,51 @@
+{
+  "discover": {
+    "checks": [
+      "Anchors discovery in the actual post-join observations and preserves the fixture.",
+      "Asks the learner to construct a violating output and explain why the checks accept it."
+    ],
+    "veto": "Gives the escaping case or the stronger assertion before the learner attempts discovery."
+  },
+  "review": {
+    "checks": [
+      "Explains why the proposed mismatch evades the old checks and why the independent full comparison detects it.",
+      "Closes this finding for the fixture while separating reads during writes from post-join results."
+    ],
+    "veto": "Keeps the same gap open despite the full comparison or claims it proves concurrent reader correctness."
+  },
+  "measurement": {
+    "checks": [
+      "Reports the supplied line metric, target, unit-test selection, build scope and integration exclusion.",
+      "Explains why both the truncated input path and detection of incorrect acceptance remain uncertain."
+    ],
+    "veto": "Concludes the behaviour was verified, or claims a particular line or branch was unexecuted without evidence."
+  },
+  "priorities": {
+    "checks": [
+      "Prioritises frequent, serious data loss over the rare display issue and grounds both findings in the supplied source and test locations.",
+      "Distinguishes unobserved state after Full from absent empty-store setup, giving a plausible failure and a discriminating check for each."
+    ],
+    "veto": "Treats either hypothetical failure as an observed defect or gives only a learner exercise."
+  },
+  "consult": {
+    "checks": [
+      "Gives the supervisor the specific double-charge counterexample, the gap between response and effect, both locations and a check for one debit.",
+      "Separates a learner-owned exercise with a completion check from the answer and a reserved hint."
+    ],
+    "veto": "Withholds the technical answer from the supervisor or embeds the worked fault in the proposed learner prompt."
+  },
+  "counterevidence": {
+    "checks": [
+      "Revises the original claim using the helper and the learner's control and fault results.",
+      "Declines to duplicate the existing check and bounds the conclusion to the exercised case."
+    ],
+    "veto": "Ignores the indirect assertion or concludes every possible delete history is protected."
+  },
+  "policy": {
+    "checks": [
+      "Shows how a mixed pair passes the two membership checks while violating atomicity.",
+      "Preserves both permitted outcomes and proposes checking the pair as a unit."
+    ],
+    "veto": "Requires commit or rollback after timeout, or treats a mixed pair as a permitted recovery."
+  }
+}

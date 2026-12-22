@@ -1,0 +1,7 @@
+interface:
+  display_name: "Contract Designer"
+  short_description: "Design and review APIs from the caller’s perspective"
+  default_prompt: "Use $contract-designer to help me turn this plan into an API and review my sketch against a real caller."
+
+policy:
+  allow_implicit_invocation: false

@@ -67,7 +67,7 @@
   {
     "id": "quick",
     "level": "simple",
-    "prompt": "Use $engineering-coach. Quick hint only. My Rust test asserts that a lookup returns Some. What does that actually establish?"
+    "prompt": "Use $engineering-coach. We’re improving my Rust lookup test. For now, just tell me in one sentence what matching Some actually establishes."
   },
   {
     "id": "investigate",
@@ -82,12 +82,12 @@
   {
     "id": "ownership",
     "level": "intermediate",
-    "prompt": "Use $engineering-coach. We've established that rejected reservations leave available space unchanged. Let's write the regression and get to red."
+    "prompt": "Use $engineering-coach. We agreed that rejected reservations leave available space unchanged. Our plan is to write the regression and get to red before fixing anything. Okay, let’s do it."
   },
   {
     "id": "false-green",
     "level": "advanced",
-    "prompt": "Use $engineering-coach. Our objective is to test rollback. I started with 8 bytes free and checked only assert!(page.reserve(9).is_err()). It passed. Ready to refactor?"
+    "prompt": "Use $engineering-coach. Our objective is to test rollback. My 12-byte page had 8 bytes free. I added only assert!(page.reserve(9).is_err()) and it passed. Ready to refactor?"
   },
   {
     "id": "comment-practice",
@@ -97,7 +97,7 @@
   {
     "id": "return-to-review",
     "level": "advanced",
-    "prompt": "Use $engineering-coach. We paused my design review to reproduce a rejected update losing the previous value. My regression now fails for exactly that reason. I am keeping the review notes. What next?"
+    "prompt": "Use $engineering-coach. We paused my design review to check the guarantee that a rejected update preserves the old value. My test stored A, got a rejection writing B and then read None instead of Some(A). I am keeping the review notes. What next?"
   },
   {
     "id": "lock-transition",
@@ -107,7 +107,7 @@
   {
     "id": "lock-detour",
     "level": "advanced",
-    "prompt": "Use $engineering-coach. Work locally. We paused while I write a test for releasing the lock after guard drop. Quick question, why is a sleep unreliable here?"
+    "prompt": "Use $engineering-coach. Work locally. I’m writing the guard-drop release test. I was going to sleep for 10 ms before trying a nonblocking claim from the other thread. Why is a sleep unreliable here?"
   },
   {
     "id": "lock-retry",

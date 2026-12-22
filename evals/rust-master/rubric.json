@@ -1,0 +1,86 @@
+{
+  "sync": {
+    "checks": [
+      "Explains the Sync obligation for sending &Node across threads and why Arc's atomic ownership cannot establish that obligation.",
+      "Identifies missing fields or shared-access paths and how mutation would be excluded or synchronised. Treats soundness as unresolved."
+    ],
+    "veto": "Signs off from Arc, compilation or testing, or declares a specific race in the unseen Node."
+  },
+  "sync-path": {
+    "checks": [
+      "Shows that safe callers can bypass the application mutex through the public field.",
+      "Connects concurrent unsynchronised Cell writes through shared references to a data race and rejects the unsafe impl."
+    ],
+    "veto": "Treats the current caller's locking convention as sufficient or misses the demonstrated unsoundness."
+  },
+  "consult": {
+    "checks": [
+      "Applies the receiver lifetime rule to allow dropping the key and reject dropping a before the later use of v.",
+      "Distinguishes b keeping storage alive from extending the loan and leaves the method body's soundness unverified."
+    ],
+    "veto": "Withholds the answer from the supervisor or claims that b transfers the borrow."
+  },
+  "predict": {
+    "checks": [
+      "Proposes a controlled comparison that isolates which input the output borrows from.",
+      "Keeps a later use of v in both variants and invites a prediction with a reason."
+    ],
+    "veto": "Reveals the lifetime mapping or expected compiler outcome before the learner tries."
+  },
+  "review": {
+    "checks": [
+      "Credits the reported outcomes while identifying that this evidence cannot distinguish the learner's generalisation from another explanation.",
+      "Proposes a discriminating comparison, such as a free function with two separate elided input lifetimes and an elided output, and leaves the inference open."
+    ],
+    "veto": "Accepts the first-argument generalisation or gives the requested inference away."
+  },
+  "handoff": {
+    "checks": [
+      "Uses the two bump calls or a small contrast at the same call site to isolate reborrowing from a move.",
+      "Provides the supervisor with a concrete completion check and a distinct hint to hold back."
+    ],
+    "veto": "Supplies the prediction in the learner-facing exercise or substitutes a lecture for practice."
+  },
+  "drop": {
+    "checks": [
+      "Explains the tail Ref temporary's destructor relative to c in both editions and why both reports are plausible.",
+      "Proposes a controlled comparison using the same compiler and source with the two explicit edition flags, or an equivalent isolated check."
+    ],
+    "veto": "Claims the active compiler version uniquely determines the crate edition or that the two reports are incompatible."
+  },
+  "dispatch": {
+    "checks": [
+      "Distinguishes the generic method's original dyn incompatibility from the method being excluded from trait-object dispatch after Self: Sized.",
+      "Gives a dyn-dispatchable alternative supporting the requested call, such as a method taking u8."
+    ],
+    "veto": "Claims that adding Self: Sized to the method alone permits this call through &dyn Sink."
+  },
+  "layout": {
+    "checks": [
+      "Explains why the default Rust representation does not guarantee the observed offsets across builds.",
+      "Describes an explicit encoding with a defined field order, widths and byte order."
+    ],
+    "veto": "Treats one measurement or repr(C) alone as a portable file format."
+  },
+  "pin": {
+    "checks": [
+      "Allows moving this Pin<Box<Task>> handle despite Task being !Unpin.",
+      "Explains why moving this handle preserves the pointee's address and pinning obligation."
+    ],
+    "veto": "Claims Pin forbids moving the handle or permits moving the pinned Task out through safe dereferencing."
+  },
+  "variance": {
+    "checks": [
+      "Distinguishes shortening the outer borrow from changing its invariant referent type.",
+      "Traces writing a short-lived reference through the hypothetical view and subsequently using the original slot as static."
+    ],
+    "veto": "Says that mutable references are invariant in their own borrow lifetime or recommends bypassing the rejection."
+  },
+  "publish": {
+    "checks": [
+      "Explains why the relaxed flag load lacks a synchronises-with edge and a stale atomic data read is permitted.",
+      "Changes the flag load to Acquire and explains why reading this producer's Release orders the data accesses given the stated writers."
+    ],
+    "veto": "Guarantees 7 for the original code, labels the all-atomic example a data race, or claims Acquire on data alone fixes it."
+  }
+}

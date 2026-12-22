@@ -2,12 +2,20 @@
 
 Numbers below assess example contributions. Normally the engineer sees only the resulting guidance.
 
+## An accurate answer that loses the exercise
+
+The engineer wants to decide how a caller can hold a claim across an early return. They have proposed returning a boolean. They ask whether a Rust destructor runs on an ordinary early return.
+
+- Rust Master explains the ordinary drop scope of a named local owner and the limits of relying on destructors. This is a useful 4/4 consultation if it grounds the rule and identifies the unresolved decision. Contract Designer checks whether a failed caller can release through the public receiver.
+- Passing on just the drop rule can be technically accurate and relevant. It leaves no judgement or action for the learner, so the active coaching reply loses agency and progress and fails. Keep the learner's design in view. “A named local owner normally drops on return. In your boolean design, mark what A holds that B lacks when A takes that exit. Where would release happen?”
+- If the engineer asks for the drop rule alone, honour that narrower request. Retain the design question for when they resume.
+
 ## A plausible test with the wrong promise
 
 The engineer is drafting a recovery test. The contract says a timeout leaves commit status unknown. Recovery is atomic across two keys.
 
-- Invariant Coach observes that the timeout is a client observation and the two recovered values must come from a single batch state. Fit, evidence, learning and progress all pass, 4/4.
-- TDD Coach proposes requiring both old values. Fit, learning and progress pass if the proposal explains how to compare the pair, but the contract does not support that expected result. Score 3/4. Reject that expectation. Recheck the legal outcomes and rescore a comparison accepting either complete state and rejecting mixtures, 4/4.
+- Invariant Coach observes that the timeout is a client observation and the two recovered values must come from a single batch state. Fit, evidence, agency and progress all pass, 4/4.
+- TDD Coach proposes requiring both old values. Fit, agency and progress pass if the proposal explains how to compare the pair, but the contract does not support that expected result. Score 3/4. Reject that expectation. Recheck the legal outcomes and rescore a comparison accepting either complete state and rejecting mixtures, 4/4.
 - If the engineer wants to derive the comparison, giving them the predicate would spoil their exercise. Use the corrected result to guide feedback. The reply can be “Atomicity constrains the pair even when the client doesn't know the outcome. Write down the complete states your assertion should accept, then try one mixed pair against it.”
 
 ## A learner-led test interrupts a review
@@ -18,7 +26,7 @@ They then report that the writer accepted two of five bytes and append returned 
 
 ## A design decision with two different kinds of evidence
 
-A developer wants a sketch for a single-owner builder and will write the test. Invariant Coach identifies the transition that removes mutation rights. TDD Coach recommends testing that an old handle refuses writes at runtime. That is unreachable after a consuming transition. Reject the test. A type check can show the old handle cannot be used. Runtime evidence is still needed for data preservation.
+A developer explicitly asks for a worked sketch for a single-owner builder and will write the test. Invariant Coach identifies the transition that removes mutation rights. TDD Coach recommends testing that an old handle refuses writes at runtime. That is unreachable after a consuming transition. Reject the test. A type check can show the old handle cannot be used. Runtime evidence is still needed for data preservation.
 
 Offer a consuming signature such as `fn seal(self) -> Sealed` with insertion restricted to the builder. Ask the developer to seed a distinct value before sealing and check it through the sealed reader. Avoid implying that consuming one handle prevents writes through other aliases.
 
@@ -28,7 +36,7 @@ For a disputed retry claim, give an invariant worker the caller and retry contra
 
 ## Testing an assertion with an isolated fault
 
-For a versioned store, suppose writers insert a distinct payload at every sequence from 1 through 800. The test checks descending order, total count and payloads at 800 and 250. The invariant worker traces the mapping from sequence to payload. The TDD worker identifies an unobserved middle value. Check whether the original assertion would notice a mismatch before recommending more stress iterations.
+For a versioned store, suppose writers insert a distinct payload at every sequence from 1 through 800. The test checks descending order, total count and payloads at 800 and 250. The invariant worker traces the mapping from sequence to payload. Test Coverage Coach identifies an unobserved middle value. Check whether the original assertion would notice a mismatch before recommending more stress iterations.
 
 When the learner is practising, let them run the experiment and review their observations. When explicitly asked to run it, copy only the required source and build inputs into a disposable workspace. Use isolated data and build outputs. Never inject a fault into the working checkout, a live service or shared data. Avoid unsafe mutations. Run the same selected test in each condition and confirm the executed count.
 
@@ -45,7 +53,7 @@ In learner-led work, pause before giving away the assertion. For example, “The
 
 The same `lock_available_head()` can need different practice. First identify the decision the engineer is making. Give only the exercise that serves it.
 
-- **Ownership is still a design question.** “The return type determines who can release the head. Sketch the success and failure paths of the API. Check whether a caller could release a claim it never acquired.” If a suitable design specialist is available, use its guidance here.
+- **Ownership is still a design question.** “The return type determines who can release the head. Sketch the success and failure paths of the API. Check whether a caller could release a claim it never acquired.” Contract Designer can review the caller's sketch.
 - **The contract is settled but acquisition is unverified.** “A pointer alone could come from observing a free head. In the lock tests, design a bounded check that can distinguish observing the head from owning it while the first claim is live.” A nonblocking attempt, a model or a controlled single-attempt boundary can help. Never call a blocking acquisition twice on the same thread. A bit check alone cannot establish exclusivity under a race.
 - **A contention failure is intermittent.** Ask the engineer to draw the smallest suspected interleaving and identify an event they can control without removing the race. A finite trace is more useful here than sleep-based retries.
 - **The reviewer questions the backoff policy.** Eventual success cannot distinguish tight spinning from backoff. If the policy requires a yield after a specific number of failures, have the engineer script finite failed attempts and observe the first yield. A capped delay does not bound total waiting.

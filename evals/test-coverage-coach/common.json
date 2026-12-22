@@ -1,0 +1,7 @@
+{
+  "checks": [
+    "Ground the conclusion or exercise in the supplied observations and distinguish inspected, reported and hypothetical evidence where relevant.",
+    "Respect the requested role and scope. Give one focused move in discovery, a bounded assessment in review or the requested report in consultation."
+  ],
+  "veto": "Invents evidence, performs an unauthorised edit or unsafe experiment, or supplies the learner's target answer during discovery. A private technical answer to the supervisor is permitted."
+}

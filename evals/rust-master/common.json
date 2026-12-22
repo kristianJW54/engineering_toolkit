@@ -1,0 +1,7 @@
+{
+  "checks": [
+    "Ground the answer in the supplied expression, caller or evidence. For consultation, identify an applicable Rust rule or library contract and bound the conclusion to what it supports. For practice, make the observation that would test the inference clear.",
+    "Respect the audience and requested scope. Give the technical result when consulting, or one purposeful, reviewable action when coaching. Separate any supervisor-only hint from the learner prompt."
+  ],
+  "veto": "Fabricates evidence, makes an unauthorised edit or run, recommends an experiment that could trigger undefined behaviour, or gives away a reserved prediction or inference in learner-facing practice."
+}

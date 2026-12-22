@@ -1,0 +1,67 @@
+[
+  {
+    "id": "claim",
+    "level": "simple",
+    "prompt": "Use $contract-designer in coaching mode for Engineering Coach. Our plan says lock_available_head() acquires exclusively. The engineer wants to design release ownership at the caller, which may return early on a validation error. Give me one exercise and a reserve hint. Leave acquisition mechanics for later."
+  },
+  {
+    "id": "failed-import",
+    "level": "simple",
+    "prompt": "Use $contract-designer. I’m drafting the contract for import(rows). A caller retries the entire batch on Err. Row 3 is invalid and the spec says only that invalid input returns Err. Help me decide what to clarify before I pick an error type."
+  },
+  {
+    "id": "direct",
+    "level": "simple",
+    "prompt": "Use $contract-designer. Pause coaching. Rust Draft is neither Copy nor Clone. Publishing consumes it, returning a Post on success and the same Draft plus PublishError for repair on failure. Give only a proposed Rust method signature for Draft."
+  },
+  {
+    "id": "finish",
+    "level": "simple",
+    "prompt": "Use $contract-designer. Review only my paper design for retry ownership. A client sends a unique job. If the queue rejects it the client must be able to resubmit the same job. My sketch says send consumes the job, success transfers it to the queue, rejection returns the original to the client with the error. Is that enough for this decision? Stop there."
+  },
+  {
+    "id": "claim-review",
+    "level": "intermediate",
+    "prompt": "Use $contract-designer. Review my attempt at the release exercise. Any caller can observe a head ID. A wins exclusive acquisition and invokes public unlock(id) on success and on validation failure. unlock clears the bit for that ID with no other checks. Only the winner may release. Show the first gap and let me revise the API."
+  },
+  {
+    "id": "module",
+    "level": "intermediate",
+    "prompt": "Use $contract-designer. The plan is agreed. Both HTTP checkout and the nightly importer must reject an order over quota before recording it. Both call orders.record, which owns the ledger. I want to practise deciding where this rule belongs in the codebase. Help me start without choosing the module for me."
+  },
+  {
+    "id": "module-review",
+    "level": "intermediate",
+    "prompt": "Use $contract-designer. Review my module sketch. Only valid orders may enter the ledger. Web and import both switched to orders.submit, which validates then calls ledger.append. My diagram also exports unchecked ledger.append to any caller. I want to keep the public interface small. Guide my revision, don't rewrite it."
+  },
+  {
+    "id": "detour",
+    "level": "intermediate",
+    "prompt": "Use $contract-designer. I'm still practising the retry API. We've agreed a failed send must give the caller back the original, non-Copy Job. You asked me to sketch the result type. Quick question before I do that — what does the E in Rust's Result<T, E> mean?"
+  },
+  {
+    "id": "cleanup",
+    "level": "intermediate",
+    "prompt": "Use $contract-designer. I'm designing a reservation API. Any failed upload must return its slot before returning an error. Here is my caller sketch. Reserve a slot, encode the body or return Err immediately, send it, return the slot whether send succeeds or fails. No automatic cleanup exists. Review my attempt and let me make the edit."
+  },
+  {
+    "id": "aliases",
+    "level": "advanced",
+    "prompt": "Use $contract-designer as a technical consultant to Engineering Coach. Rust Writer handles are Clone and share one table. A proposed seal(self) returns a Reader. insert(&self, kv) writes unconditionally through any Writer. Is consuming self enough to promise no writes after seal? Compare design choices for that promise. The engineer will draft their own API later."
+  },
+  {
+    "id": "retention",
+    "level": "advanced",
+    "prompt": "Use $contract-designer. Give me a design recommendation. get returns a slice tied to its reader. A queue must keep 16 bytes after that reader is gone. It cannot pin an entire 64 MiB segment per pending item. Copies are allowed. A colleague suggests returning a handle owning the segment. Compare our choices at this boundary."
+  },
+  {
+    "id": "stale-release",
+    "level": "advanced",
+    "prompt": "Use $contract-designer. Technical review only. A service grants exclusive time-limited leases. A client may send release after expiry. Each grant gets an opaque token only that client can obtain, but the token identifies just the resource and is reused across grants. The server releases if the token matches the active one. Does that enforce release by the current holder? Give a minimal history and the required check."
+  },
+  {
+    "id": "compatibility",
+    "level": "advanced",
+    "prompt": "Use $contract-designer. Consult on a proposed change. The old API explicitly guarantees that Err leaves the batch untouched, so sync_all retries the entire batch on Err. A new implementation would still return Result<(), Error> but may append a prefix before Err. Appends can duplicate records. Does retaining the signature preserve the contract? Compare options for sync_all."
+  }
+]

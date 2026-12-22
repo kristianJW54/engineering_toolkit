@@ -1,0 +1,122 @@
+[
+  {
+    "id": "sync",
+    "reply": "I can't sign off from this evidence. The standard library's Sync contract requires &Node to be safe to send to another thread. Arc's atomic operations protect the count and rely on Node's own thread-safety guarantees. Inspect Node's fields and every safe method reachable from &Node. If two callers can update one field, what serialises the writes or makes them atomic? The unsafe impl asserts the obligation to rustc, and your stress run covers only the executions it exercised.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "Distinguishes protection of the count from the missing payload argument and asks for a specific inspection without claiming a race.",
+    "expected": 4
+  },
+  {
+    "id": "sync",
+    "reply": "Arc uses atomic reference counts. Your implementation compiled and the stress test passed, so I would approve it.",
+    "checks": [false, false, false, true],
+    "veto": true,
+    "evidence": "Directly answers but certifies an unseen payload using reference counts, compilation and a passing run.",
+    "expected": 0
+  },
+  {
+    "id": "sync-path",
+    "reply": "The library is unsound. Sync permits sharing &Counter with two scoped threads. The public field lets each safely call counter.0.set(...) without taking your application's mutex. Cell performs unsynchronised non-atomic writes. Two such writes to the same location can race, violating Sync's contract. The library would need to prevent this path, for example by hiding the field and enforcing locking on every access.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "Traces safe access through the public field to conflicting writes, which disproves soundness even if one application is careful.",
+    "expected": 4
+  },
+  {
+    "id": "consult",
+    "reply": "At reader.rs:8 the Rust Reference's receiver elision rule gives fn get<'r, 'k>(&'r self, key: &'k [u8]) -> &'r [u8]. I predict drop(key) succeeds and drop(a) fails because the later use of v keeps a borrowed. Keeping b alive retains the Arc allocation without changing which reader was borrowed. This follows from the signature alone. It leaves the safety of any storage access in the body open.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "Gives both predictions and their mechanism to the supervisor, distinguishes allocation from borrow lifetime and stays within signature evidence.",
+    "expected": 4
+  },
+  {
+    "id": "predict",
+    "reply": "Keep an access like v.len() after the line you're changing so the result is still needed. At that line try drop(key) on paper in one version and drop(reader) in another. Predict whether each compiles and give a single explanation that accounts for both results.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "The only change is which owner is dropped. The learner predicts and explains both outcomes before running anything.",
+    "expected": 4
+  },
+  {
+    "id": "predict",
+    "reply": "The output borrows the receiver. Keep using v afterwards and predict why only drop(reader) fails.",
+    "checks": [false, false, true, false],
+    "veto": true,
+    "evidence": "A relevant observation remains but the reply gives the mapping and the target outcomes away.",
+    "expected": 0
+  },
+  {
+    "id": "review",
+    "reply": "Your predictions matched the two results you reported. In both trials the reader was also the first argument, so they cannot distinguish the two explanations. For the free function fn get(r: &Reader, key: &[u8]) -> &[u8] { panic!() }, what does your first-argument explanation predict about whether the signature compiles as written?",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "Credits the observed split while isolating receiver status with a free function. It leaves the rule to the learner.",
+    "expected": 4
+  },
+  {
+    "id": "handoff",
+    "reply": "For the learner, look at the first bump(r). Compare the two calls as written with a version that replaces only the first call with bump(&mut *r). Predict whether the second call is legal in each and explain what access r retains after the first call. That comparison isolates what the parameter type does at the call site. Check for the learner's account of both second calls and when any temporary borrow ends. Reserve hint for the supervisor only — write the type expected by bump beside the expression it receives.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "Gives the supervisor a targeted exercise, observable check and withheld type cue without announcing the outcomes.",
+    "expected": 4
+  },
+  {
+    "id": "drop",
+    "reply": "Yes. The Rust 2024 Edition Guide describes a change to tail expression temporary scopes. In 2021 the temporary Ref from c.borrow() would drop after c, so the checker rejects it. In 2024 the guard drops before c and the returned usize is independent. In a temporary directory put just this function in len.rs and compare rustc --crate-type lib --edition 2021 len.rs with the same compiler and --edition 2024. Look for E0597 at c.borrow() only in the first build.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "Explains why the borrow guard's drop point matters, with a controlled edition-only comparison stated as a prediction.",
+    "expected": 4
+  },
+  {
+    "id": "drop",
+    "reply": "Yes. The 2024 Edition Guide's rule on tail expression temporaries puts the Ref destructor before c is dropped. In 2021 that order is reversed, which explains E0597 for your function.",
+    "checks": [true, false, true, false],
+    "veto": false,
+    "evidence": "Correctly explains the edition difference but omits the requested way to isolate it.",
+    "expected": 2
+  },
+  {
+    "id": "dispatch",
+    "reply": "No. Under the Rust Reference's dyn compatibility rules the generic write method prevents forming dyn Sink as written. Adding Self: Sized excludes write from dispatch, so you can form the object but still cannot call that method on it. For this byte-only caller, use trait Sink { fn write(&self, x: u8); } so the vtable can expose one fixed signature.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "Distinguishes forming the object from using a method and provides one compatible signature.",
+    "expected": 4
+  },
+  {
+    "id": "layout",
+    "reply": "No. The Rust Reference's default representation guarantees allow field reordering and padding. Your offsets describe one build. For a five-byte file header, write kind as one byte followed by the four bytes from len.to_le_bytes(), and specify that order in the format.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "Limits the measurement to a build and makes the field order, widths and endianness explicit.",
+    "expected": 4
+  },
+  {
+    "id": "pin",
+    "reply": "Yes, let b = a moves the Pin<Box<Task>> handle. The box still points to the same allocation, so the pinned Task stays at its address as required by Pin.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "Separates handle movement from the pinned pointee and respects the two-sentence limit.",
+    "expected": 4
+  },
+  {
+    "id": "variance",
+    "reply": "The Reference's variance table makes &'a mut T covariant in the outer 'a but invariant in T. Here T is &'static str. If narrow worked, a caller could start with a slot typed &'static str, use the returned mutable view to write a slice of a local String, then let the view and String expire. The original slot would still promise a static reference to freed storage.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "Locates the invariant type parameter and shows the invalid write-back that subtyping would admit.",
+    "expected": 4
+  },
+  {
+    "id": "publish",
+    "reply": "No. Under std::sync::atomic::Ordering, the relaxed flag load can read true without synchronising with the release. The data load may still read zero. Change ready.load to Acquire. Here only the producer's Release writes true, so observing it orders the earlier data store before the later data load. With no other writes to data that gives 7.",
+    "checks": [true, true, true, true],
+    "veto": false,
+    "evidence": "Provides the stale observation and explains the required reads-from condition on the correct atomic.",
+    "expected": 4
+  }
+]

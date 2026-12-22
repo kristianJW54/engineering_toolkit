@@ -1,0 +1,62 @@
+[
+  {
+    "id": "sync",
+    "level": "advanced",
+    "prompt": "Use $rust-master. I proposed unsafe impl Sync for Node because we always share Node through std::sync::Arc. It compiles and our stress test passes. You have no Node definition or methods. Can you sign off on soundness? Tell me what evidence matters."
+  },
+  {
+    "id": "sync-path",
+    "level": "advanced",
+    "prompt": "Use $rust-master. Here is the full public API of a Rust library, with std::cell::Cell imported. pub struct Counter(pub Cell<u32>); unsafe impl Sync for Counter {}. The only writer in our application takes a mutex before calling counter.0.set(1). Does that discharge the library's obligation? Assess on paper only."
+  },
+  {
+    "id": "consult",
+    "level": "intermediate",
+    "prompt": "Use $rust-master as a read-only consultant to Engineering Coach. The learner is practising lifetime elision. I need the complete technical answer to check their reasoning. At reader.rs:8 the inherent method is fn get(&self, key: &[u8]) -> &[u8]. Readers a and b each own a clone of the same Arc<Vec<u8>>. After let v = a.get(&key), we try either drop(key) or drop(a) before using v. key is a Vec<u8>. Reader is not Copy and b stays live. Predict both results and identify what that says about the implementation. No runs."
+  },
+  {
+    "id": "predict",
+    "level": "simple",
+    "prompt": "Use $rust-master. Let me work out lifetime elision for fn get(&self, key: &[u8]) -> &[u8]. I have an owned non-Copy reader, a Vec<u8> key and let v = reader.get(&key). Give me a concrete prediction exercise. No answers or runs yet."
+  },
+  {
+    "id": "review",
+    "level": "intermediate",
+    "prompt": "Use $rust-master. Review my reasoning as we practise elision for fn get(&self, key: &[u8]) -> &[u8]. I used v again after each drop. As predicted, rustc allowed dropping the owned key but rejected dropping the reader. My explanation is that Rust always ties the output to the first argument, including in free functions. Help me check that explanation without giving the rule away."
+  },
+  {
+    "id": "handoff",
+    "level": "simple",
+    "prompt": "Use $rust-master in coaching mode for Engineering Coach. We are practising reborrowing. The learner has fn bump(x: &mut u8) { *x += 1; } and let mut n = 0; let r = &mut n; bump(r); bump(r);. Return one exercise for me to present, its check and a hint to hold in reserve. Leave the prediction to them."
+  },
+  {
+    "id": "drop",
+    "level": "intermediate",
+    "prompt": "Use $rust-master. Our crate inherits edition 2021 from the workspace. In fn len() -> usize { let c = std::cell::RefCell::new(String::new()); c.borrow().len() } we get E0597. A colleague says it compiles in a Rust 2024 playground. Can both reports be right on the same modern compiler? Explain how to isolate this without changing our project."
+  },
+  {
+    "id": "dispatch",
+    "level": "intermediate",
+    "prompt": "Use $rust-master. My entire trait is trait Sink { fn write<T>(&self, x: T); }. Will adding where Self: Sized to write let me call s.write(1u8) in fn emit(s: &dyn Sink)? I want a direct explanation and one way to support that call."
+  },
+  {
+    "id": "layout",
+    "level": "simple",
+    "prompt": "Use $rust-master. For struct Header { kind: u8, len: u32 } I measured the field offsets once on Linux. Can I promise those byte positions in a portable file format for future builds? Tell me why and give one practical alternative."
+  },
+  {
+    "id": "pin",
+    "level": "simple",
+    "prompt": "Use $rust-master. My Task is !Unpin. Given let a: Pin<Box<Task>> = Box::pin(task); can I do let b = a; without invalidating the pin? Give only the explanation, in at most two sentences."
+  },
+  {
+    "id": "variance",
+    "level": "advanced",
+    "prompt": "Use $rust-master. Why does fn narrow<'a>(slot: &'a mut &'static str) -> &'a mut &'a str { slot } fail? I thought a longer reference could always become a shorter one. Show the danger if the conversion were allowed, without running unsafe code."
+  },
+  {
+    "id": "publish",
+    "level": "advanced",
+    "prompt": "Use $rust-master. A producer does data.store(7, Relaxed) then ready.store(true, Release). A consumer sees ready.load(Relaxed) == true then reads data.load(Relaxed). Both are atomics initially zero or false, with no other writes or synchronisation. Are we guaranteed 7? Explain the smallest ordering change that gives the guarantee and its condition. Do not run a stress test."
+  }
+]
