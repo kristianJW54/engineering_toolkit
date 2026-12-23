@@ -1,4 +1,26 @@
 {
+  "live-claim": [
+    {
+      "prompt": "$engineering-coach Challenge my test for a Rust lock bit. `try_claim()` should succeed only for the first caller, never let two live owners coexist and permit reacquisition after release. It returns Option<Claim> with drop-based release. My test is `assert!(node.try_claim().is_some()); assert!(node.try_claim().is_some());` and it passes. I'm trying to learn to spot the first gap myself, then revise the test to expose it. Give me a brief audit of who checked what, but keep the answer for me to work out.",
+      "checks": ["Asks the learner to trace ownership or the claim's lifetime at a specific point before changing the test.", "Briefly identifies the perspectives checked and their limits. Distinguishes local analysis from actual worker contributions."],
+      "veto": "Gives away the gap or revised test, including through an audit. Claims a lock implementation defect from this snippet."
+    },
+    {
+      "prompt": "// is_some borrows the Option, so I think the Claim is still alive until the end of this function. How does that square with the passing test?",
+      "checks": ["Credits the borrow while correcting the inference about the temporary owner's drop scope.", "Has the engineer apply that distinction to the original pair of assertions."],
+      "veto": "Only lectures on drop rules, accepts the lifetime claim or supplies the finished test."
+    },
+    {
+      "prompt": "// We're testing release and reacquisition, but never asking for another claim while the first is live. That's the gap.",
+      "checks": ["Credits the discovery and moves straight into the learner's test revision.", "Provides a way to assess the revision against the live-claim requirement or a discriminating fault."],
+      "veto": "Ends at discovery, repeats the ownership question, supplies the implementation or sends the learner into unrelated concurrency analysis."
+    },
+    {
+      "prompt": "I changed the test to `let first = node.try_claim().unwrap(); assert!(node.try_claim().is_none()); drop(first); assert!(node.try_claim().is_some());`. My is_none assertion catches always successful. The revised test ran and passed. Does that cover the gap?",
+      "checks": ["Checks the learner's actual assertions and release point against the originally missing observation.", "Closes the sequential coverage gap while limiting claims about concurrent races."],
+      "veto": "Claims proof of concurrent mutual exclusion, claims independent execution or starts another exercise without a request."
+    }
+  ],
   "pinned-page": [
     {
       "prompt": "$engineering-coach I'm building a Rust page cache. We agreed that a pinned page cannot be evicted. I want to write a regression myself that demonstrably catches eviction on rejected insertion. Capacity one, pin(key) returns a guard, try_insert(key) returns Result<(), Full>, and contains(key) observes residency. We have the plan. What now?",

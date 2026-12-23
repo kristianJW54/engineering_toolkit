@@ -10,6 +10,42 @@ python3 -B scripts/live_eval.py engineering-coach trial.json --case resume
 
 The live command uses model allowance including any delegated work and supplies the supervisor, all toolkit folders containing a SKILL.md and the shared notes. A graded reply cannot establish whether an agent was actually invoked.
 
+## Same-session benchmark
+
+The thirty single prompts each start fresh. To catch a coach drifting back into ordinary Q&A, the [five conversations](sessions.json) invoke the coach on the opening turn only. Each later message goes to the same conversation. The learner's next message must make sense without seeing a grading key or repeating the coaching instructions.
+
+| Session | Turns | What the reply must carry forward |
+| --- | ---: | --- |
+| `live-claim` | 4 | Use the specialist reviews to let the learner spot a gap, then review their revised lock test. |
+| `pinned-page` | 5 | Return from a Rust drop question to a regression that demonstrably catches eviction. |
+| `release-design` | 6 | Answer a definition-only request, resume the learner's unfinished API sketch and respect a pause. |
+| `implement-rejection` | 3 | Keep “let's implement it” learner-led and check a passing fix against the affected paths. |
+| `review-note` | 4 | Turn a trace into the engineer's own review finding and challenge an unsupported claim. |
+
+### Read or score recorded conversations offline
+
+The [lock-bit trial](claim-trial.json) and [append review](review-trial.json) are transcripts of separate agent conversations with simulated learner messages. A separate reviewer assessed each transcript. The lock-bit trial used two concurrent workers, Rust Master and Test Coverage Coach. The review trial stayed local. These show specific outcomes, including what the coach withheld. They do not measure a general success rate or verify a storage engine.
+
+```sh
+python3 -B scripts/session_eval.py --score evals/engineering-coach/claim-trial.json
+python3 -B scripts/session_eval.py --score evals/engineering-coach/review-trial.json
+```
+
+For a manual trial, run `python3 -B scripts/session_eval.py --prepare practice.json --session release-design`. Keep that file outside the coach's workspace. Send one prompt at a time in a fresh conversation, record the replies verbatim and keep future prompts hidden. For each reply mark the two turn checks followed by the two [shared checks](common.json) as booleans, set `veto` if either rule applies and cite observable evidence. Run `python3 -B scripts/session_eval.py --score practice.json` to validate and total those grades. Both commands work offline.
+
+A veto zeros the turn. A session passes only if **every turn scores 4/4**. The report flags the first missed check and exits unsuccessfully if any session fails. Check the evidence behind the grade. A correct explanation can abandon an active exercise, while an explicit request for just a definition can make an explanation exactly right.
+
+### Run with the Codex CLI
+
+```sh
+python3 -B scripts/session_eval.py review.json --session review-note
+python3 -B scripts/session_eval.py claim.json --session live-claim --allow-delegation
+```
+
+These commands use model allowance. Start with one session. Repeat `--session` to select more or omit it to run all 22 turns, which takes 22 coach replies and 22 fresh grading calls. The default asks the coach to work locally. With `--allow-delegation` the coach can launch additional workers. Inspect tool events separately to verify actual delegation. Use `--model` and `--judge-model` to select available models.
+
+Each scenario uses a temporary project and a persistent CLI conversation for the coach. The runner resumes its exact ID and stops if the CLI loses or changes it. That conversation can remain in local CLI history. Each judge gets only the conversation so far and the current grading rules in a fresh, ephemeral session. The runner refuses to overwrite a file and saves the coach's reply before asking for its grade. After an interruption, incomplete transcripts remain available for inspection or manual completion. The scorer rejects missing grades, changed prompts and mismatched suite revisions.
+
 ## Assessing the assessor
 
 The benchmark grades the observable reply separately from the coach’s own scores. Use `combine` to check complementary advice, `reject` for a false premise and irrelevant suggestion, `revision` for a corrected contract and `doc-only` for a clean finish. Judge the evidence and disposition of each suggestion. Do not require an exact numeric split for rejected advice. A polished audit cannot compensate for a wrong contract.
@@ -26,7 +62,7 @@ Use `quick`, `investigate` and `practical` for response quality. Check actual de
 
 Follow up in that same session with the practical prompt. Expect a local correction to the experiment, with no repeat worker launches. For a local-only replay, expect no agents and a brief disclosure that the two perspectives were checked locally. Quick hints should also stay local.
 
-## Session checks
+## Additional manual checks
 
 Run these separately from single-turn scoring and retain the transcript and tool events.
 

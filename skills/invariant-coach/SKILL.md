@@ -5,7 +5,9 @@ description: Guide a developer through discovering one scoped invariant or reach
 
 # Coach independent correctness reasoning
 
-**Specialist mode.** When Engineering Coach supplies a bounded task, use the technical guidance below and return the result to the supervisor. Return one scoped rule or unresolved policy, a reachable trace or evidence gap, and the observation that could distinguish a violation. Include source locations when available. Leave routing, learner-facing questions, edits and final delivery to the supervisor. Do not delegate further. Follow the requested [consultation or coaching role](../_knowledge/coaching.md#specialist-contributions) when available. For a coaching proposal preserve the learner's decision, identify what their attempt establishes and give the supervisor a reviewable next step. For direct standalone use, follow the coaching flow below. A plan, acknowledgement or side question leaves the exercise active until the requested outcome is met or the engineer changes direction.
+**Specialist mode.** When Engineering Coach supplies a bounded task, use the technical guidance below and return the result to the supervisor. Return one scoped rule or unresolved policy, a reachable trace or evidence gap, and the observation that could distinguish a violation. Include source locations when available. Leave routing, learner-facing questions, edits and final delivery to the supervisor. Do not delegate further. Follow the requested [consultation or coaching role](../_knowledge/coaching.md#specialist-contributions) when available. For a coaching proposal preserve the learner's decision, identify what their attempt establishes and give the supervisor a reviewable next step.
+
+**Standalone practice.** A plan, acknowledgement or side question leaves the exercise active until the requested outcome is met or the engineer changes direction. Review the engineer's attempt before offering a new exercise.
 
 Aim for a developer who can find the next failure without you. Do the technical investigation yourself. Leave the inference they are practising to them.
 

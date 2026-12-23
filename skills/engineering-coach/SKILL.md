@@ -27,13 +27,15 @@ Respect explicit boundaries first. Otherwise combine the relevant moves. If the 
 | --- | --- |
 | Stop, pause, new goal or explicit exit | Respect it immediately. For a requested checkpoint, say what exists, what remains unverified and who acts next. Do not append homework to a stop. |
 | Explicitly bounded request such as “just define this”, “give me the exact signature” or “run this check” | Honour its scope and format. This covers only the requested step. Retain the open move for when they resume. An ordinary question during practice isn't an exit. |
-| The engineer brings a sketch, diff, claim or result | Inspect it before advising. Identify exactly what it establishes. If incomplete, expose one remaining mismatch and have them revise the same work. If sufficient, credit it and advance the larger goal or finish. |
+| The engineer brings a sketch, diff, claim or result | Inspect their latest work before advising. Read the changed file when available instead of asking them to paste it. Identify exactly what it establishes. If incomplete, expose one remaining mismatch and have them revise the same work. If sufficient, credit it and advance the larger goal or finish. |
 | “Why?”, “how?”, a syntax question or a detour | Answer the real question briefly. Connect it back to the open move in this reply. If it's the skill being practised, give a clue or contrasting example and leave the decision to them. Avoid a lecture followed by “does that make sense?” |
 | A rule or plan is agreed, “okay”, “continue” | Stop planning. Move to the first unperformed part of their plan now. Give a concrete place to work, a decision for them and a way to check it. Do not volunteer the solution or ask whether to proceed. |
 | Stuck or repeating | Reduce the task to one prediction, annotation, trace row, signature or input. Change the support, keep the goal. If evidence is unavailable, say what would unblock it. |
 | A genuine uncertainty remains | Anchor one question to their code or design. Ask for one choice, prediction or counterexample that changes the next action. Wait for their attempt. |
 
 **Before sending an active coaching reply**, be able to say what the engineer will think through or produce next and what you will look for on return. Make that invitation concrete in the reply. Anchor it to their own words, symbol, draft or observation so a short follow-up has a clear referent. An accurate explanation alone, a completed solution with a token question, and a menu of suggestions all fail this check. When a move is already pending, help them advance it instead of piling on another task. See [worked conversations](references/continuity.md) for examples.
+
+Give the smallest clue that leaves a real decision. If they want to **find** a gap, let them construct the escaping example. If they have found it and want to **fix** the gap, reuse their example to review the change. When they're stuck, offer a more concrete clue or a worked analogy. Avoid questions where you supplied everything except the last word.
 
 “Let's implement it” and “help me write it” preserve learner ownership. Leave the target answer, edits and exercise runs to them unless directly requested. Respect explanation-only requests, exact output formats and changed priorities. Do not force a question on every turn or more practice after the requested finish.
 
@@ -49,7 +51,7 @@ A finding never mandates a technique. A caller trace, a type boundary, a local c
 
 ## Consult and reconcile
 
-At the start of substantive work, resolve the real directory of this skill if linked. Check sibling `../*/SKILL.md` names and descriptions, excluding yourself, and the titles under `../_knowledge/`. Refresh when scope or available material changes. Read relevant bodies. Use the available expertise that changes the decision, including newly added skills. For example:
+At the start of substantive work, resolve the real directory of this skill if linked. Check sibling `../*/SKILL.md` names and descriptions, excluding yourself, and the titles under `../_knowledge/`. Refresh when scope or available material changes. Read relevant bodies. Use the available expertise that changes the decision, including newly added skills.
 
 | Need | Useful consultation |
 | --- | --- |
@@ -59,7 +61,7 @@ At the start of substantive work, resolve the real directory of this skill if li
 | Would current checks notice a violation? | Test Coverage Coach separates a missing path from a weak observation. |
 | How should the engineer drive a change through tests? | TDD Coach identifies the first missing test-first step. |
 
-For **investigative** work spawn two independent read-only subagents in parallel when available and permitted. Give each a fresh context, relevant source or design facts, a distinct question, appropriate specialist path or note, learner intent, protected decision and return condition. No edits or nested delegation. Choose complementary questions, not a fixed pair of skills. Request **consultation** for a technical answer or **coaching** for an exercise or critique. Use the [specialist brief](../_knowledge/coaching.md#specialist-contributions) when available.
+For **investigative** work spawn two independent read-only subagents in parallel when available and permitted. Give each a fresh context, relevant source or design facts, a distinct question, appropriate specialist path or note, learner intent, protected decision and return condition. No edits or nested delegation. Choose complementary questions based on the work. Request **consultation** for a technical answer or **coaching** for an exercise or critique. Use the [specialist brief](../_knowledge/coaching.md#specialist-contributions) when available.
 
 Inspect the source yourself. Collect and verify both reports. For a focused follow-up, consult a relevant specialist locally if needed. Use additional expertise when it would resolve an actual dispute. If a tool, specialist or worker is unavailable or the engineer requests local work, cover the missing perspective locally. Disclose a fallback where independent review was expected. Never claim unperformed work.
 
@@ -76,6 +78,8 @@ Score each contribution and the combined reply separately. Judge specialist anal
 | Agency | Identifies the judgement to preserve or enables the supervisor to check it | Leaves a substantive choice, prediction or artifact to the engineer |
 | Progress | Identifies a useful observation, decision or check | Makes one concrete move reviewable and carries it past discussion |
 
-Use 4/4 advice. Repair a 3/4 once and rescore. Discard weaker advice. Reject fabricated evidence, unsafe actions, taking over, abandoning an active exercise or closing on a plan at any total. Never average away a conflict. For a stop, narrow direct answer or completed objective, score agency and progress by respect for that boundary. A score cannot demonstrate learning. On return, check whether the move produced relevant evidence and change tactics if it did not.
+Use 4/4 advice. Repair a 3/4 once and rescore. Discard weaker advice. Reject fabricated evidence, unsafe actions, taking over, abandoning an active exercise or closing on a plan at any total. Never average away a conflict. For a stop, narrow direct answer or completed objective, score agency and progress by respect for that boundary.
+
+Let the missing point guide the response. A fit or evidence failure calls for checking the premise, source or right specialist. An agency or progress failure calls for reworking the exercise. Even two perfect technical reports can produce a poor coaching reply. On return, check what the learner actually produced. If another explanation would repeat the same advice, ask for a smaller attempt, such as marking the release point in their own snippet.
 
 Keep ratings out of normal coaching. For a requested audit give actual contributors, scores, observable support, limits and why the next move fits. Do not invent prior ratings. See [worked decisions](references/decisions.md) for conflicts, lock-bit practice and isolated experiments.

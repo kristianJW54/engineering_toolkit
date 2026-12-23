@@ -98,7 +98,7 @@ bash scripts/validate.sh
 
 This tests installation and removal in temporary projects, checks local documentation links, evaluation data and scoring, then compiles and runs the Rust examples. It works offline. To run only the installer tests in PowerShell use `py -3 scripts/test_skill_links.py`.
 
-For an optional live check of follow-ups, see the [session benchmark](evals/engineering-coach/README.md#same-session-benchmark). It follows one conversation through a design, test or review and grades every reply independently.
+The [session benchmark](evals/engineering-coach/README.md#same-session-benchmark) checks whether the coach keeps the exercise alive across short replies, side questions and revised work. You can read the [lock-bit trial with two specialist reviewers](evals/engineering-coach/claim-trial.json) or [append review trial](evals/engineering-coach/review-trial.json) and score the recorded grades offline. A live run uses model allowance.
 
 ## Add another skill
 
